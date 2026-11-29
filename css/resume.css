@@ -105,14 +105,13 @@
 }
 
 .resume-list {
-    list-style: none;
-    padding-left: 0;
+    list-style: disc;
+    padding-left: 1.5rem;
     margin: 12px 0 0 0;
 }
 
 .resume-list li {
-    padding: 8px 12px 8px 28px; /* Added padding to hold the background highlight */
-    padding-left: 28px;
+    padding: 8px 12px;
     border-radius: 8px; /* Rounded highlight on hover */
     position: relative;
     color: var(--muted);
@@ -130,23 +129,12 @@
     background: rgba(255, 255, 255, 0.03);
 }
 
-.resume-list li:before {
-    content: "▹"; 
-    position: absolute;
-    left: 12px; /* Adjusted for the negative margin */
-    top: 8px;
-    color: var(--accent-1);
-    transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.resume-list li:hover:before {
-    color: var(--accent-2); 
-    transform: scale(1.2); /* Slight pop on the arrow */
-}
+.resume-list li::marker { color: var(--accent-1); }
 
 a {
     color: var(--accent-1);
-    text-decoration: none; /* Removes the ugly default underline */
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
     transition: 0.2s;
 }
 
@@ -157,6 +145,13 @@ a:hover {
 
 #sidebar a {
     color: var(--text); /* Keeps side links neutral */
+}
+
+#navigation a[aria-current="page"] {
+    color: var(--accent-1);
+    font-weight: 700;
+    border-left: 3px solid currentColor;
+    padding-left: 8px;
 }
 
 #sidebar a:hover {
@@ -260,6 +255,27 @@ a:hover {
 }
 
 /* ------- Resume Slideshow -------- */
+
+.audio-player {
+    max-width: 600px;
+    margin: 16px auto 4px;
+    padding: 16px;
+    border: 1px solid rgba(107, 107, 107, 0.25);
+    border-radius: 10px;
+    background: var(--bg-secondary);
+}
+
+.audio-player figcaption {
+    margin-bottom: 10px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.audio-player audio {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+}
 
 .slideshow-container { 
     position: relative; 

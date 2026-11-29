@@ -40,6 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
         root.classList.add('dark');
         toggle.checked = true;
     }
+
+    toggle.setAttribute('aria-checked', String(toggle.checked));
     
     // Initialize favicon on load
     updateFavicon();
@@ -47,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.addEventListener('change', () => {
         root.classList.toggle('dark');
         localStorage.setItem('theme', toggle.checked ? 'dark' : 'light');
+        toggle.setAttribute('aria-checked', String(toggle.checked));
         updateFavicon();
     });
 });
