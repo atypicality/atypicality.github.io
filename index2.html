@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dathan Lang | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Dathan Lang — CS & ITWS Student at RPI, Incoming Software Engineering Intern at Western Digital and Vanguard, Jazz Pianist, and Competitive Scrabbler." />
+
+  <!-- Google Fonts: Fraunces (Warm Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==================== WARM WCAG 2.1 AA THEME VARIABLES ==================== */
+    :root {
+      /* Light Mode: Sunlit Parchment (>= 4.5:1 text contrast, >= 3:1 UI borders) */
+      --bg-page: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4EDE3;
+      --border-warm: #B8A594;
+      --border-soft: #DFD3C5;
+      --text-primary: #1F1712;
+      --text-secondary: #4E3F35;
+      --text-muted: #5C4B40;
+
+      /* Accent Preset (Default: Terracotta — >= 4.5:1 on #FAF6F0 & #FFFFFF) */
+      --accent: #A03E1B;
+      --accent-hover: #7D2F13;
+      --accent-soft: #F7E5DA;
+      --accent-text: #8A3314;
+      --accent-on-solid: #FFFFFF;
+      --focus-ring: #A03E1B;
+    }
+
+    html.dark {
+      /* Dark Mode: Roasted Espresso (>= 4.5:1 text contrast, >= 3:1 UI borders) */
+      --bg-page: #16110E;
+      --bg-card: #221A15;
+      --bg-subtle: #2C221C;
+      --border-warm: #6E5B4F;
+      --border-soft: #43352C;
+      --text-primary: #FAF3EA;
+      --text-secondary: #D5C7B8;
+      --text-muted: #C2B1A0;
+
+      /* Accent Preset Dark (Default: Terracotta — >= 4.5:1 on #16110E & #221A15) */
+      --accent: #F0956B;
+      --accent-hover: #F7B190;
+      --accent-soft: rgba(240, 149, 107, 0.18);
+      --accent-text: #F7B190;
+      --accent-on-solid: #16110E;
+      --focus-ring: #F7B190;
+    }
+
+    /* Accent Preset: Honey Amber */
+    [data-accent="amber"] {
+      --accent: #9A5404;
+      --accent-hover: #7A4102;
+      --accent-soft: #FAECD4;
+      --accent-text: #874903;
+      --accent-on-solid: #FFFFFF;
+      --focus-ring: #9A5404;
+    }
+    html.dark[data-accent="amber"] {
+      --accent: #F2B24C;
+      --accent-hover: #F8C97A;
+      --accent-soft: rgba(242, 178, 76, 0.18);
+      --accent-text: #F8C97A;
+      --accent-on-solid: #16110E;
+      --focus-ring: #F8C97A;
+    }
+
+    /* Accent Preset: Chestnut */
+    [data-accent="chestnut"] {
+      --accent: #7D3B24;
+      --accent-hover: #5E2B19;
+      --accent-soft: #F2E2DC;
+      --accent-text: #73341E;
+      --accent-on-solid: #FFFFFF;
+      --focus-ring: #7D3B24;
+    }
+    html.dark[data-accent="chestnut"] {
+      --accent: #E2977A;
+      --accent-hover: #EEB39B;
+      --accent-soft: rgba(226, 151, 122, 0.18);
+      --accent-text: #EEB39B;
+      --accent-on-solid: #16110E;
+      --focus-ring: #EEB39B;
+    }
+
+    /* Accent Preset: Sage Olive */
+    [data-accent="sage"] {
+      --accent: #3D5A3B;
+      --accent-hover: #2C432B;
+      --accent-soft: #E3EDE2;
+      --accent-text: #344F32;
+      --accent-on-solid: #FFFFFF;
+      --focus-ring: #3D5A3B;
+    }
+    html.dark[data-accent="sage"] {
+      --accent: #9BC298;
+      --accent-hover: #B6D6B4;
+      --accent-soft: rgba(155, 194, 152, 0.18);
+      --accent-text: #B6D6B4;
+      --accent-on-solid: #16110E;
+      --focus-ring: #B6D6B4;
+    }
+
+    /* ==================== BASE & SEMANTIC UTILITIES ==================== */
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .bg-page { background-color: var(--bg-page); }
+    .bg-card { background-color: var(--bg-card); }
+    .bg-subtle { background-color: var(--bg-subtle); }
+    .border-warm { border-color: var(--border-warm); }
+    .border-soft { border-color: var(--border-soft); }
+    .text-primary { color: var(--text-primary); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+
+    .bg-accent {
+      background-color: var(--accent);
+      color: var(--accent-on-solid);
+    }
+    .bg-accent:hover {
+      background-color: var(--accent-hover);
+    }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .text-accent { color: var(--accent-text); }
+    .border-accent { border-color: var(--accent); }
+
+    /* ==================== UNMISTAKABLE KEYBOARD FOCUS & HOVER ==================== */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 0.65rem;
+    }
+
+    /* High-contrast focus ring on dark hero scrim */
+    .hero-focus:focus-visible {
+      outline: 3px solid #FBE4C8;
+      outline-offset: 3px;
+    }
+
+    /* Minimum 44x44px touch target helper */
+    .touch-target {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    /* Interactive Card Hover & Focus Cue */
+    .interactive-card {
+      border: 1.5px solid var(--border-soft);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+    .interactive-card:hover,
+    .interactive-card:focus-visible {
+      border-color: var(--accent);
+      background-color: var(--bg-subtle);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px -10px rgba(31, 23, 18, 0.22);
+    }
+    .interactive-card .slide-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    .interactive-card:hover .slide-arrow,
+    .interactive-card:focus-visible .slide-arrow {
+      transform: translateX(5px);
+    }
+
+    /* Nav Link Hover Indicator */
+    .nav-link {
+      position: relative;
+      padding: 0.5rem 0.25rem;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 2px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* ==================== FULL-BLEED HERO & WARM SCRIM ==================== */
+    .hero-section {
+      position: relative;
+      min-height: max(84vh, 580px);
+      overflow: hidden;
+      background-color: #241913;
+    }
+
+    /* Warm sunlit desert-dune fallback if image is unavailable in preview */
+    .hero-dune-fallback {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(242, 196, 138, 0.45), transparent 55%),
+        linear-gradient(160deg, #C79A6B 0%, #9E6E46 38%, #634029 72%, #2B1B13 100%);
+    }
+
+    /* WCAG 2.1 AA+ Roasted-Espresso Scrim (>= 7:1 contrast for warm cream text) */
+    .hero-scrim {
+      background:
+        linear-gradient(
+          95deg,
+          rgba(22, 15, 11, 0.92) 0%,
+          rgba(22, 15, 11, 0.78) 48%,
+          rgba(22, 15, 11, 0.34) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(22, 15, 11, 0.25) 0%,
+          rgba(22, 15, 11, 0.15) 55%,
+          rgba(22, 15, 11, 0.88) 100%
+        );
+    }
+
+    .hero-bg-layer {
+      will-change: transform;
+      transition: opacity 0.4s ease;
+    }
+
+    .hero-content-layer {
+      will-change: transform, opacity;
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      background-color: var(--accent);
+      color: var(--accent-on-solid);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Custom Selection */
+    ::selection {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    /* ==================== REDUCED MOTION ==================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal,
+      .interactive-card,
+      .slide-arrow,
+      .hero-bg-layer,
+      .hero-content-layer {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+
+  <!-- Skip to Main Content Link (WCAG 2.1 AA) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Screen Reader Live Status Announcer -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-page/95 backdrop-blur-md border-b border-soft transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Home Link -->
+      <a href="#hero" class="touch-target inline-flex items-center gap-2.5 font-serif font-bold text-xl tracking-tight text-primary hover:text-accent transition-colors">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block" aria-hidden="true"></span>
+        <span>Dathan Lang</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-semibold text-secondary">
+        <a href="#experience" class="nav-link hover:text-accent transition-colors">Experience</a>
+        <a href="#projects" class="nav-link hover:text-accent transition-colors">Projects</a>
+        <a href="#education" class="nav-link hover:text-accent transition-colors">Education</a>
+        <a href="#clubs" class="nav-link hover:text-accent transition-colors">Clubs &amp; Awards</a>
+        <a href="#skills" class="nav-link hover:text-accent transition-colors">Skills</a>
+      </nav>
+
+      <!-- Right Controls: Light/Dark Toggle + Theme Customizer + Mobile Menu -->
+      <div class="flex items-center gap-2 relative">
+        <!-- Quick Light/Dark Mode Toggle -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Switch to Dark Mode"
+          title="Toggle Light / Dark Mode"
+          class="touch-target inline-flex items-center justify-center rounded-xl bg-card border border-warm text-primary hover:border-accent hover:bg-subtle transition-all"
+        >
+          <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Theme Customizer Popover Trigger -->
+        <button
+          id="customizer-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="customizer-popover"
+          aria-label="Customize Theme and Accent Color"
+          class="touch-target inline-flex items-center gap-2 px-3.5 rounded-xl bg-card border border-warm text-xs font-bold text-primary hover:border-accent hover:bg-subtle transition-all"
+        >
+          <span class="w-3.5 h-3.5 rounded-full bg-accent border border-warm" aria-hidden="true"></span>
+          <span class="hidden sm:inline">Theme</span>
+        </button>
+
+        <!-- Theme Customizer Popover -->
+        <div
+          id="customizer-popover"
+          role="dialog"
+          aria-label="Theme Customizer"
+          class="hidden absolute right-0 top-14 w-68 sm:w-72 rounded-2xl bg-card border-2 border-warm shadow-2xl p-4 z-50"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-secondary">Appearance</span>
+            <button
+              id="customizer-close"
+              type="button"
+              aria-label="Close theme customizer"
+              class="touch-target inline-flex items-center justify-center -mr-2 rounded-xl text-secondary hover:text-primary hover:bg-subtle transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Light / Dark Mode Switcher -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-subtle border border-soft mb-4" role="group" aria-label="Color Mode">
+            <button type="button" data-mode="light" class="mode-btn min-h-[40px] rounded-lg text-xs font-bold transition-all">
+              ☀ Light
+            </button>
+            <button type="button" data-mode="dark" class="mode-btn min-h-[40px] rounded-lg text-xs font-bold transition-all">
+              ☾ Dark
+            </button>
+          </div>
+
+          <!-- 4 Warm Accent Presets -->
+          <span class="block text-xs font-bold uppercase tracking-wider text-secondary mb-2.5">Warm Accent</span>
+          <div class="grid grid-cols-2 gap-2" role="group" aria-label="Accent Color">
+            <button type="button" data-accent-choice="terracotta" class="accent-btn min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl border border-warm bg-page hover:border-accent hover:bg-subtle text-xs font-semibold text-primary transition-all">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#A03E1B;" aria-hidden="true"></span>
+              <span>Terracotta</span>
+            </button>
+            <button type="button" data-accent-choice="amber" class="accent-btn min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl border border-warm bg-page hover:border-accent hover:bg-subtle text-xs font-semibold text-primary transition-all">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#9A5404;" aria-hidden="true"></span>
+              <span>Honey Amber</span>
+            </button>
+            <button type="button" data-accent-choice="chestnut" class="accent-btn min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl border border-warm bg-page hover:border-accent hover:bg-subtle text-xs font-semibold text-primary transition-all">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#7D3B24;" aria-hidden="true"></span>
+              <span>Chestnut</span>
+            </button>
+            <button type="button" data-accent-choice="sage" class="accent-btn min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl border border-warm bg-page hover:border-accent hover:bg-subtle text-xs font-semibold text-primary transition-all">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#3D5A3B;" aria-hidden="true"></span>
+              <span>Sage Olive</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle Navigation Menu"
+          class="md:hidden touch-target inline-flex items-center justify-center rounded-xl bg-card border border-warm text-primary hover:border-accent hover:bg-subtle transition-all"
+        >
+          <svg id="menu-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden md:hidden bg-card border-b border-warm px-4 py-3 space-y-1 text-sm font-semibold text-secondary">
+      <a href="#experience" class="mobile-link flex items-center min-h-[44px] px-3 rounded-xl hover:bg-subtle hover:text-accent transition-colors">Experience</a>
+      <a href="#projects" class="mobile-link flex items-center min-h-[44px] px-3 rounded-xl hover:bg-subtle hover:text-accent transition-colors">Projects</a>
+      <a href="#education" class="mobile-link flex items-center min-h-[44px] px-3 rounded-xl hover:bg-subtle hover:text-accent transition-colors">Education</a>
+      <a href="#clubs" class="mobile-link flex items-center min-h-[44px] px-3 rounded-xl hover:bg-subtle hover:text-accent transition-colors">Clubs &amp; Awards</a>
+      <a href="#skills" class="mobile-link flex items-center min-h-[44px] px-3 rounded-xl hover:bg-subtle hover:text-accent transition-colors">Skills</a>
+    </nav>
+  </header>
+
+  <!-- ==================== FULL-BLEED SCROLL-STYLE HERO SECTION ==================== -->
+  <section id="hero" class="hero-section hero-dune-fallback flex flex-col justify-end" aria-label="Introduction">
+    <!-- Full-Bleed Background Photo Layer (Parallax on Scroll) -->
+    <div id="hero-bg-layer" class="hero-bg-layer absolute inset-0 z-0">
+      <img
+        id="hero-cover-img"
+        src="image_8512fe.webp"
+        alt="Dathan Lang standing on sunlit sand dunes"
+        class="w-full h-full object-cover"
+        style="object-position: center 22%;"
+      />
+    </div>
+
+    <!-- Warm Dark Roasted-Espresso Gradient Scrim (WCAG 2.1 AA+ >= 7:1 contrast) -->
+    <div class="hero-scrim absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Overlaid Content Container -->
+    <div id="hero-content-layer" class="hero-content-layer relative z-20 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-24 pb-20 sm:pb-24">
+      <div class="max-w-2xl space-y-6">
+        <!-- Name & Pronunciation Row -->
+        <div>
+          <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-[#FAF3EA] leading-tight">
+            Dathan Lang
+          </h1>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <span class="font-mono text-sm sm:text-base font-semibold text-[#F7D7B5] tracking-wide">
+              /ˈdeɪθən/
+            </span>
+            <button
+              id="pronounce-btn"
+              type="button"
+              aria-label="Pronounce Dathan"
+              title="Listen to pronunciation: Day-thun"
+              class="hero-focus touch-target inline-flex items-center gap-2 px-3.5 rounded-full bg-[#FAF3EA]/15 hover:bg-[#FAF3EA]/25 border border-[#FAF3EA]/40 text-[#FAF3EA] text-xs font-semibold backdrop-blur-xs transition-all"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+              <span>Pronounce</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Overlaid Editorial Bio -->
+        <p class="text-base sm:text-lg leading-relaxed text-[#F5EBE0] font-normal">
+          CS &amp; ITWS @ Rensselaer Polytechnic Institute (3.8 GPA). Incoming Software Engineering Intern at Western Digital (Spring 2027) and Vanguard (Summer 2027). Building high-performance C++ systems, full-stack web apps, and AI tools—plus jazz piano and competitive Scrabble.
+        </p>
+
+        <!-- Primary CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="resume_lang.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hero-focus touch-target inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FAF3EA] hover:bg-[#F2DFC8] text-[#1F1712] text-sm font-bold shadow-lg transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>View Resume</span>
+          </a>
+
+          <a
+            href="#projects"
+            class="hero-focus touch-target inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#16110E]/65 hover:bg-[#16110E]/85 border-2 border-[#FAF3EA]/70 hover:border-[#FAF3EA] text-[#FAF3EA] text-sm font-bold backdrop-blur-xs transition-all"
+          >
+            <span>Explore Projects</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar inside Hero: Scroll to Explore + Subtle Local Photo Preview Button -->
+    <div class="relative z-20 max-w-5xl w-full mx-auto px-4 sm:px-6 pb-6 flex flex-wrap items-center justify-between gap-4">
+      <a
+        href="#experience"
+        class="hero-focus touch-target inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#16110E]/60 hover:bg-[#16110E]/85 border border-[#FAF3EA]/40 text-[#FAF3EA] text-xs font-semibold tracking-wide backdrop-blur-xs transition-all"
+      >
+        <span>Scroll to explore</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+
+      <!-- Subtle Local Photo Preview Utility -->
+      <div>
+        <label
+          for="hero-photo-input"
+          tabindex="0"
+          role="button"
+          id="hero-photo-label"
+          class="hero-focus touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#16110E]/55 hover:bg-[#16110E]/80 border border-[#FAF3EA]/35 text-[#F5EBE0] text-xs font-semibold cursor-pointer backdrop-blur-xs transition-all"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Change Preview Photo</span>
+        </label>
+        <input id="hero-photo-input" type="file" accept="image/*" class="sr-only" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT (EDITORIAL SINGLE-COLUMN) ==================== -->
+  <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- ==================== EXPERIENCE SECTION ==================== -->
+    <section id="experience" class="py-16 sm:py-20" aria-labelledby="experience-heading">
+      <div class="mb-10 reveal">
+        <h2 id="experience-heading" class="font-serif text-3xl sm:text-4xl font-bold text-primary">Experience</h2>
+        <div class="w-12 h-1 bg-accent rounded-full mt-2.5" aria-hidden="true"></div>
+      </div>
+
+      <div id="experience-container" class="space-y-6">
+        <!-- Populated from PORTFOLIO_DATA.experience -->
+      </div>
+    </section>
+
+    <hr class="border-soft" />
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-16 sm:py-20" aria-labelledby="projects-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10 reveal">
+        <div>
+          <h2 id="projects-heading" class="font-serif text-3xl sm:text-4xl font-bold text-primary">Projects</h2>
+          <div class="w-12 h-1 bg-accent rounded-full mt-2.5" aria-hidden="true"></div>
+        </div>
+        <p class="text-sm text-secondary font-medium">Select any project card to view full details &amp; highlights.</p>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated from PORTFOLIO_DATA.projects -->
+      </div>
+    </section>
+
+    <hr class="border-soft" />
+
+    <!-- ==================== EDUCATION SECTION ==================== -->
+    <section id="education" class="py-16 sm:py-20" aria-labelledby="education-heading">
+      <div class="mb-10 reveal">
+        <h2 id="education-heading" class="font-serif text-3xl sm:text-4xl font-bold text-primary">Education</h2>
+        <div class="w-12 h-1 bg-accent rounded-full mt-2.5" aria-hidden="true"></div>
+      </div>
+
+      <div id="education-container" class="reveal">
+        <!-- Populated from PORTFOLIO_DATA.education -->
+      </div>
+    </section>
+
+    <hr class="border-soft" />
+
+    <!-- ==================== CLUBS, EXTRACURRICULARS & AWARDS SECTION ==================== -->
+    <section id="clubs" class="py-16 sm:py-20" aria-labelledby="clubs-heading">
+      <div class="mb-10 reveal">
+        <h2 id="clubs-heading" class="font-serif text-3xl sm:text-4xl font-bold text-primary">Clubs &amp; Awards</h2>
+        <div class="w-12 h-1 bg-accent rounded-full mt-2.5" aria-hidden="true"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Extracurriculars & Leadership -->
+        <div class="bg-card border border-soft rounded-2xl p-6 sm:p-7 shadow-xs reveal">
+          <h3 class="font-serif text-xl font-bold text-primary mb-5 flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>Extracurriculars</span>
+          </h3>
+          <div id="clubs-list" class="space-y-4">
+            <!-- Populated from PORTFOLIO_DATA.clubs -->
+          </div>
+        </div>
+
+        <!-- Honors & Awards -->
+        <div class="bg-card border border-soft rounded-2xl p-6 sm:p-7 shadow-xs reveal">
+          <h3 class="font-serif text-xl font-bold text-primary mb-5 flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>Honors &amp; Awards</span>
+          </h3>
+          <div id="awards-list" class="space-y-4">
+            <!-- Populated from PORTFOLIO_DATA.awards -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-soft" />
+
+    <!-- ==================== TECHNICAL SKILLS SECTION ==================== -->
+    <section id="skills" class="py-16 sm:py-20" aria-labelledby="skills-heading">
+      <div class="mb-10 reveal">
+        <h2 id="skills-heading" class="font-serif text-3xl sm:text-4xl font-bold text-primary">Technical Skills</h2>
+        <div class="w-12 h-1 bg-accent rounded-full mt-2.5" aria-hidden="true"></div>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+        <!-- Populated from PORTFOLIO_DATA.skills -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CONTACT & FOOTER SECTION ==================== -->
+  <footer id="contact" class="mt-8 bg-card border-t border-soft">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 text-center">
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-primary mb-2">Let's Connect</h2>
+      <p class="text-sm sm:text-base text-secondary max-w-md mx-auto mb-7">
+        Always happy to chat about software engineering, internships, jazz piano, or a friendly game of Scrabble.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-9">
+        <button
+          id="copy-email-btn"
+          type="button"
+          class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-sm font-bold shadow-sm transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>langd4@rpi.edu</span>
+        </button>
+
+        <a
+          href="https://linkedin.com/in/dathan"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="touch-target inline-flex items-center px-5 py-2.5 rounded-xl bg-page border border-warm hover:border-accent hover:bg-subtle text-primary text-sm font-bold transition-all"
+        >
+          LinkedIn
+        </a>
+
+        <a
+          href="https://atypicality.github.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="touch-target inline-flex items-center px-5 py-2.5 rounded-xl bg-page border border-warm hover:border-accent hover:bg-subtle text-primary text-sm font-bold transition-all"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="resume_lang.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="touch-target inline-flex items-center px-5 py-2.5 rounded-xl bg-page border border-warm hover:border-accent hover:bg-subtle text-primary text-sm font-bold transition-all"
+        >
+          Resume
+        </a>
+      </div>
+
+      <p class="text-xs text-muted font-medium">
+        &copy; <span id="current-year"></span> Dathan Lang · Built with warmth &amp; WCAG 2.1 AA accessibility.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-card border-2 border-warm rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <button
+        id="modal-close-btn"
+        type="button"
+        aria-label="Close project details"
+        class="touch-target absolute top-4 right-4 inline-flex items-center justify-center rounded-xl text-secondary hover:text-primary hover:bg-subtle transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-4 mb-4 pr-12">
+        <div id="modal-logo" class="shrink-0"></div>
+        <div>
+          <div id="modal-award" class="mb-1"></div>
+          <h3 id="modal-title" class="font-serif text-2xl font-bold text-primary"></h3>
+          <p id="modal-date" class="text-xs font-semibold text-muted mt-0.5"></p>
+        </div>
+      </div>
+
+      <div id="modal-tags" class="flex flex-wrap gap-2 mb-5"></div>
+      <p id="modal-desc" class="text-sm sm:text-base text-primary font-medium leading-relaxed mb-4"></p>
+      <ul id="modal-highlights" class="space-y-2.5 text-sm text-secondary mb-6"></ul>
+      <div id="modal-links" class="flex flex-wrap gap-3 pt-4 border-t border-soft"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-accent text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    Copied langd4@rpi.edu to clipboard!
+  </div>
+
+  <!-- ==================== PORTFOLIO DATA & INTERACTIVE LOGIC ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * PORTFOLIO_DATA — Edit this single object to update your Experience,
+     * Projects, Education, Clubs, Awards, and Technical Skills!
+     * =========================================================================
+     */
+    const PORTFOLIO_DATA = {
+      experience: [
+        {
+          company: "Vanguard",
+          role: "Incoming Software Engineering Intern",
+          location: "Malvern, PA",
+          dates: "May 2027 – Aug 2027",
+          badge: "Incoming · Summer 2027",
+          logoUrl: "https://www.google.com/s2/favicons?domain=vanguard.com&sz=128",
+          fallbackInitials: "VG",
+          fallbackColor: "#96151D",
+          bullets: [
+            "Incoming Summer 2027 Software Engineering Intern."
+          ]
+        },
+        {
+          company: "Western Digital",
+          role: "Incoming Software Engineering Intern",
+          location: "San Jose, CA / Remote",
+          dates: "Jan 2027 – May 2027",
+          badge: "Incoming · Spring 2027",
+          logoUrl: "https://www.google.com/s2/favicons?domain=westerndigital.com&sz=128",
+          fallbackInitials: "WD",
+          fallbackColor: "#005EB8",
+          bullets: [
+            "Incoming Spring 2027 Software Engineering Intern focusing on hard disk drive systems."
+          ]
+        },
+        {
+          company: "OPEX Corporation (Warehouse Automation)",
+          role: "Software Engineering Intern, Time-Critical",
+          location: "Moorestown, NJ",
+          dates: "May 2026 – Aug 2026",
+          badge: null,
+          logoUrl: "https://www.google.com/s2/favicons?domain=opex.com&sz=128",
+          fallbackInitials: "OP",
+          fallbackColor: "#003B71",
+          bullets: [
+            "Engineered a multi-threaded C++ statistics monitoring system with concurrent data structures for real-time mail delivery flow metrics.",
+            "Optimized core scheduling algorithms and memory utilization for time-critical warehouse automation workloads exceeding 10,000 pieces/hour."
+          ]
+        },
+        {
+          company: "OPEX Corporation (Document & Mail Automation)",
+          role: "Software Engineering Intern",
+          location: "Moorestown, NJ",
+          dates: "May 2025 – Aug 2025",
+          badge: null,
+          logoUrl: "https://www.google.com/s2/favicons?domain=opex.com&sz=128",
+          fallbackInitials: "OP",
+          fallbackColor: "#003B71",
+          bullets: [
+            "Developed a high-performance C++ encoder manager for EAGLE using AES and Blowfish encryption processing over 16,000 log entries/hour.",
+            "Led Falcon+ pipeline optimization to resolve job synchronization errors and maximize memory management.",
+            "Overhauled CertainScan GUI to integrate personalized paper coloring settings and streamline real-time operator print jobs."
+          ]
+        }
+      ],
+
+      projects: [
+        {
+          id: "bytebites",
+          title: "ByteBites",
+          date: "Nov 2025",
+          award: "HackRPI Best Data Science Hack",
+          tags: ["React", "Node.js", "SQL", "HTML/CSS", "JavaScript"],
+          shortDesc: "Dynamic student meal prepping & dining hall nutrition app personalized to dietary restrictions and health goals.",
+          highlights: [
+            "Won HackRPI Best Data Science Hack (Nov 2025).",
+            "Built an automated extraction pipeline to transform campus dining hall data into structured meal plans.",
+            "Designed a personalized dashboard tailored to dietary restrictions, nutrition macros, and student health goals."
+          ],
+          links: [
+            { label: "View on GitHub", url: "https://atypicality.github.io" }
+          ]
+        },
+        {
+          id: "trailmate",
+          title: "TrailMate",
+          date: "Feb – Mar 2026",
+          award: "HenHack Best Use of Snowflake AI",
+          tags: ["JavaScript", "Node.js", "MapBox", "Supabase", "Snowflake Cortex", "AR", "ElevenLabs"],
+          shortDesc: "Accessibility-focused AI campus walking & AR navigation platform guiding students along safe, barrier-free routes.",
+          highlights: [
+            "Won HenHack Best Use of Snowflake AI (Feb–Mar 2026).",
+            "Leveraged Snowflake Cortex to analyze live routes and identify optimal, accessible campus walking paths.",
+            "Deployed Augmented Reality and ElevenLabs to provide personalized language and audiovisual guidance."
+          ],
+          links: [
+            { label: "View on GitHub", url: "https://atypicality.github.io" }
+          ]
+        },
+        {
+          id: "fred",
+          title: "FRED Quantum ML",
+          date: "2025",
+          award: null,
+          tags: ["Python", "Quantum ML", "VQC", "NumPy", "pandas"],
+          shortDesc: "Quantum Machine Learning simulation predicting National Unemployment data from the Federal Reserve Bank of St. Louis using Variational Quantum Classifiers.",
+          highlights: [
+            "Implemented a Variational Quantum Classifier (VQC) pipeline to model macroeconomic indicators from FRED.",
+            "Evaluated quantum feature maps against classical baselines on historical National Unemployment time-series data."
+          ],
+          links: [
+            { label: "View on GitHub", url: "https://atypicality.github.io" }
+          ]
+        }
+      ],
+
+      education: {
+        school: "Rensselaer Polytechnic Institute",
+        degree: "B.S. in Computer Science & Information Technology and Web Science (ITWS)",
+        location: "Troy, NY",
+        graduation: "Expected May 2028",
+        gpa: "3.8 / 4.0",
+        logoUrl: "https://www.google.com/s2/favicons?domain=rpi.edu&sz=128",
+        coursework: [
+          "Data Structures & Algorithms",
+          "Computer Architecture & OS",
+          "Web Systems Development",
+          "Parallel Programming",
+          "Database Systems",
+          "Intro to AI",
+          "Math Foundations of ML"
+        ]
+      },
+
+      clubs: [
+        {
+          name: "Undergraduate Data Structures TA",
+          role: "Rensselaer Polytechnic Institute",
+          details: "Mentoring students, holding office hours, and supporting C++ data structures coursework."
+        },
+        {
+          name: "Google Developer Groups",
+          role: "Member",
+          details: "Collaborating on workshops, developer events, and campus tech builds."
+        },
+        {
+          name: "8th Street Jazz Band",
+          role: "Lead Pianist",
+          details: "Performing jazz repertoire and live sets across campus events."
+        },
+        {
+          name: "Rensselaer Music Association",
+          role: "Security Coordinator",
+          details: "Coordinating practice spaces, equipment security, and club operations."
+        }
+      ],
+
+      awards: [
+        { title: "HenHack Best Use of Snowflake AI", year: "2026" },
+        { title: "HackRPI Best Data Science Hack", year: "2025" },
+        { title: "Dean's Honor List", year: "2024 – Present" },
+        { title: "Rensselaer Medalist", year: "2024" },
+        { title: "2× U.S. Candidate at World Youth Scrabble Championship", year: "2022 – 2023" }
+      ],
+
+      skills: [
+        {
+          category: "Languages",
+          items: ["C/C++", "Java", "Python", "SQL (Postgres)", "JavaScript", "TypeScript", "HTML/CSS", "PHP", "R"]
+        },
+        {
+          category: "Frameworks",
+          items: ["React", "Node.js", "Next.js", "JUnit", "Express.js", "FastAPI", "Flutter"]
+        },
+        {
+          category: "Developer Tools",
+          items: ["Git", "Docker", "Plastic SCM", "VS Code", "Visual Studio", "PyCharm", "IntelliJ", "Eclipse"]
+        },
+        {
+          category: "Libraries",
+          items: ["pandas", "NumPy", "Matplotlib", "scikit-learn", "Boost"]
+        }
+      ]
+    };
+
+    // ==================== ACCESSIBILITY HELPER ====================
+    function announce(message) {
+      const el = document.getElementById('sr-announcer');
+      if (!el) return;
+      el.textContent = '';
+      setTimeout(() => { el.textContent = message; }, 40);
+    }
+
+    // ==================== INLINE SVG LOGOS & FALLBACKS ====================
+    function getRpiFallbackSvg() {
+      return `
+        <svg viewBox="0 0 48 48" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RPI Crest">
+          <path d="M24 4L40 10V23C40 33.5 33 41.2 24 44C15 41.2 8 33.5 8 23V10L24 4Z" fill="#D6001C"/>
+          <path d="M24 8L36 12.5V23C36 31.2 30.7 37.3 24 39.8C17.3 37.3 12 31.2 12 23V12.5L24 8Z" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.85"/>
+          <text x="24" y="27.5" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-weight="700" font-size="11.5">RPI</text>
+        </svg>
+      `;
+    }
+
+    function getCompanyFallbackSvg(initials, color) {
+      return `
+        <svg viewBox="0 0 48 48" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${initials} Logo">
+          <rect width="48" height="48" rx="10" fill="${color}"/>
+          <text x="24" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="15">${initials}</text>
+        </svg>
+      `;
+    }
+
+    // Custom Project Inline SVGs modeled after https://atypicality.github.io/
+    function getProjectLogoSvg(id) {
+      if (id === 'bytebites') {
+        return `
+          <svg viewBox="0 0 92 48" class="h-11 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ByteBites Logo">
+            <rect width="92" height="48" rx="10" fill="#FFFDF9" stroke="#DFD3C5" stroke-width="1.5"/>
+            <text x="10" y="22" fill="#7A1F3D" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">BYTE</text>
+            <text x="10" y="38" fill="#7A1F3D" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">BITES</text>
+            <circle cx="71" cy="24" r="13" fill="#F9E8EE" stroke="#7A1F3D" stroke-width="1.8"/>
+            <circle cx="71" cy="24" r="8.5" fill="none" stroke="#7A1F3D" stroke-width="1" stroke-dasharray="2 1.5"/>
+            <path d="M68 15v6.5m3-6.5v6.5m3-6.5v6.5M68 21.5c0 2 3 2.5 3 2.5s3-.5 3-2.5M71 24v9" stroke="#7A1F3D" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+        `;
+      }
+      if (id === 'trailmate') {
+        return `
+          <svg viewBox="0 0 48 48" class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TrailMate Logo">
+            <rect width="48" height="48" rx="11" fill="#D4E157"/>
+            <path d="M6 39Q24 33 42 39" stroke="#9E9D24" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <circle cx="17" cy="14" r="3.4" fill="#1E4E8C"/>
+            <path d="M17 18.5v9m0-6.5l-4.5 3.5m4.5-3.5l5 2.5m-5 4l-3.5 8m3.5-8l3.5 8" stroke="#1E4E8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="31.5" cy="15.5" r="3.1" fill="#2563EB"/>
+            <path d="M31.5 19.5v8.5m0-6l-4.5 2.5m4.5-2.5l4 3m-4 3.5l-3 7.5m3-7.5l3.5 7.5" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 48 48" class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FRED Quantum ML Logo">
+          <rect width="48" height="48" rx="11" fill="#FFFDF9" stroke="#DFD3C5" stroke-width="1.5"/>
+          <g stroke="#1F1712" stroke-width="1.5" fill="none">
+            <circle cx="24" cy="24" r="15"/>
+            <ellipse cx="24" cy="24" rx="7.5" ry="15"/>
+            <ellipse cx="24" cy="24" rx="15" ry="6"/>
+            <line x1="9" y1="24" x2="39" y2="24"/>
+            <line x1="24" y1="9" x2="24" y2="39"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderExperience() {
+      const container = document.getElementById('experience-container');
+      container.innerHTML = PORTFOLIO_DATA.experience.map(exp => `
+        <article class="interactive-card bg-card rounded-2xl p-6 sm:p-7 shadow-xs reveal">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white border border-soft flex items-center justify-center p-1.5 shrink-0 shadow-xs">
+                <img
+                  src="${exp.logoUrl}"
+                  alt="${exp.company} logo"
+                  class="w-9 h-9 object-contain"
+                  onerror="this.parentElement.innerHTML = getCompanyFallbackSvg('${exp.fallbackInitials}', '${exp.fallbackColor}');"
+                />
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-primary">${exp.company}</h3>
+                  ${exp.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent text-xs font-bold">${exp.badge}</span>` : ''}
+                </div>
+                <p class="text-sm sm:text-base font-semibold text-accent mt-0.5">${exp.role}</p>
+              </div>
+            </div>
+            <div class="sm:text-right text-xs sm:text-sm text-muted shrink-0">
+              <p class="font-bold text-primary">${exp.dates}</p>
+              <p class="font-medium">${exp.location}</p>
+            </div>
+          </div>
+
+          <ul class="space-y-2 text-sm text-secondary leading-relaxed pl-1">
+            ${exp.bullets.map(b => `
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-bold mt-0.5" aria-hidden="true">•</span>
+                <span>${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </article>
+      `).join('');
+    }
+
+    function renderProjects() {
+      const container = document.getElementById('projects-grid');
+      container.innerHTML = PORTFOLIO_DATA.projects.map((proj, idx) => `
+        <button
+          type="button"
+          data-project-idx="${idx}"
+          class="project-card interactive-card text-left flex flex-col justify-between bg-card rounded-2xl p-6 shadow-xs reveal cursor-pointer"
+        >
+          <div class="w-full">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              ${getProjectLogoSvg(proj.id)}
+              <span class="text-xs font-semibold text-muted">${proj.date}</span>
+            </div>
+
+            ${proj.award ? `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold mb-2.5">
+                ★ ${proj.award}
+              </span>
+            ` : ''}
+
+            <h3 class="font-serif text-xl font-bold text-primary mb-2">${proj.title}</h3>
+            <p class="text-sm text-secondary leading-relaxed mb-5">${proj.shortDesc}</p>
+          </div>
+
+          <div class="w-full pt-4 border-t border-soft space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${proj.tags.slice(0, 4).map(t => `
+                <span class="px-2.5 py-1 rounded-lg bg-subtle border border-soft text-primary text-xs font-semibold">${t}</span>
+              `).join('')}
+              ${proj.tags.length > 4 ? `<span class="px-2 py-1 rounded-lg bg-subtle border border-soft text-secondary text-xs font-semibold">+${proj.tags.length - 4}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 text-xs font-bold text-accent">
+              <span>View details</span>
+              <span class="slide-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-project-idx'));
+          openProjectModal(PORTFOLIO_DATA.projects[idx], card);
+        });
+      });
+    }
+
+    function renderEducation() {
+      const edu = PORTFOLIO_DATA.education;
+      document.getElementById('education-container').innerHTML = `
+        <div class="interactive-card bg-card rounded-2xl p-6 sm:p-8 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-soft">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-white border border-soft flex items-center justify-center p-2 shrink-0 shadow-xs">
+                <img
+                  src="${edu.logoUrl}"
+                  alt="${edu.school} logo"
+                  class="w-10 h-10 object-contain"
+                  onerror="this.parentElement.innerHTML = getRpiFallbackSvg();"
+                />
+              </div>
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-primary">${edu.school}</h3>
+                <p class="text-sm sm:text-base font-semibold text-accent mt-0.5">${edu.degree}</p>
+                <p class="text-xs sm:text-sm text-muted font-medium mt-1">${edu.location}</p>
+              </div>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold">
+                ${edu.graduation}
+              </span>
+              <p class="text-sm font-bold text-primary mt-2">GPA: ${edu.gpa}</p>
+            </div>
+          </div>
+
+          <div class="pt-5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-secondary mb-3">Relevant Coursework</h4>
+            <div class="flex flex-wrap gap-2">
+              ${edu.coursework.map(c => `
+                <span class="px-3 py-1.5 rounded-xl bg-subtle border border-soft text-xs font-semibold text-primary">${c}</span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderClubsAndAwards() {
+      document.getElementById('clubs-list').innerHTML = PORTFOLIO_DATA.clubs.map(c => `
+        <div class="pb-3.5 border-b border-soft last:border-b-0 last:pb-0">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="font-bold text-primary text-sm sm:text-base">${c.name}</h4>
+            <span class="text-xs font-bold text-accent">${c.role}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-secondary mt-1">${c.details}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('awards-list').innerHTML = PORTFOLIO_DATA.awards.map(a => `
+        <div class="flex items-start justify-between gap-4 pb-3.5 border-b border-soft last:border-b-0 last:pb-0">
+          <div class="flex items-start gap-2.5">
+            <span class="text-accent mt-0.5" aria-hidden="true">★</span>
+            <span class="text-sm sm:text-base font-semibold text-primary">${a.title}</span>
+          </div>
+          <span class="text-xs font-bold text-muted shrink-0 mt-1">${a.year}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderSkills() {
+      document.getElementById('skills-grid').innerHTML = PORTFOLIO_DATA.skills.map(group => `
+        <div class="bg-card border border-soft rounded-2xl p-6 shadow-xs">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-accent mb-3.5">${group.category}</h3>
+          <div class="flex flex-wrap gap-2">
+            ${group.items.map(item => `
+              <span class="px-3 py-1.5 rounded-xl bg-subtle border border-soft text-xs font-semibold text-primary">${item}</span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== HERO IMAGE FALLBACK & LOCAL PREVIEW ====================
+    const heroCoverImg = document.getElementById('hero-cover-img');
+    let heroFallbackStep = 0;
+    heroCoverImg.addEventListener('error', () => {
+      if (heroFallbackStep === 0) {
+        heroFallbackStep = 1;
+        heroCoverImg.src = 'Dathan_Lang_Cover.jpg';
+      } else {
+        // Hide broken image cleanly so the warm sunlit desert-dune CSS backdrop shines through
+        heroCoverImg.style.display = 'none';
+      }
+    });
+
+    const heroPhotoInput = document.getElementById('hero-photo-input');
+    const heroPhotoLabel = document.getElementById('hero-photo-label');
+    heroPhotoLabel.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        heroPhotoInput.click();
+      }
+    });
+    heroPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        heroCoverImg.src = ev.target.result;
+        heroCoverImg.style.display = 'block';
+        announce('Hero background photo updated.');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ==================== SCROLL-DRIVEN HERO PARALLAX ====================
+    function initHeroParallax() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      const heroEl = document.getElementById('hero');
+      const bgLayer = document.getElementById('hero-bg-layer');
+      const contentLayer = document.getElementById('hero-content-layer');
+      let ticking = false;
+
+      function updateParallax() {
+        const scrollY = window.scrollY;
+        const heroHeight = heroEl.offsetHeight || 640;
+
+        if (scrollY <= heroHeight + 120) {
+          const progress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
+          // Background glides subtly slower and scales gently
+          bgLayer.style.transform = `translate3d(0, ${scrollY * 0.28}px, 0) scale(${1 + progress * 0.05})`;
+          // Overlaid content glides smoothly upward
+          contentLayer.style.transform = `translate3d(0, ${-scrollY * 0.14}px, 0)`;
+          contentLayer.style.opacity = String(Math.max(1 - progress * 0.85, 0.15));
+        }
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    // ==================== PROJECT MODAL WITH FOCUS RESTORATION ====================
+    const modal = document.getElementById('project-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    let lastFocusedElement = null;
+
+    function openProjectModal(proj, triggerEl) {
+      lastFocusedElement = triggerEl || document.activeElement;
+
+      document.getElementById('modal-logo').innerHTML = getProjectLogoSvg(proj.id);
+      document.getElementById('modal-award').innerHTML = proj.award
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-soft text-accent text-xs font-bold">★ ${proj.award}</span>`
+        : '';
+      document.getElementById('modal-title').textContent = proj.title;
+      document.getElementById('modal-date').textContent = proj.date;
+      document.getElementById('modal-tags').innerHTML = proj.tags
+        .map(t => `<span class="px-2.5 py-1 rounded-lg bg-subtle border border-soft text-primary text-xs font-semibold">${t}</span>`)
+        .join('');
+      document.getElementById('modal-desc').textContent = proj.shortDesc;
+      document.getElementById('modal-highlights').innerHTML = proj.highlights
+        .map(h => `<li class="flex items-start gap-2.5"><span class="text-accent font-bold" aria-hidden="true">•</span><span>${h}</span></li>`)
+        .join('');
+      document.getElementById('modal-links').innerHTML = proj.links
+        .map(l => `
+          <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-sm font-bold transition-all">
+            <span>${l.label}</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      modalCloseBtn.focus();
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+
+    modalCloseBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeProjectModal(); });
+
+    // ==================== THEME & ACCENT CUSTOMIZATION ====================
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    const customizerBtn = document.getElementById('customizer-btn');
+    const customizerPopover = document.getElementById('customizer-popover');
+    const customizerClose = document.getElementById('customizer-close');
+
+    function applyTheme(mode, shouldAnnounce = false) {
+      const isDark = mode === 'dark';
+      htmlEl.classList.toggle('dark', isDark);
+      iconSun.classList.toggle('hidden', !isDark);
+      iconMoon.classList.toggle('hidden', isDark);
+      themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.getAttribute('data-mode') === mode;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('bg-card', active);
+        btn.classList.toggle('text-primary', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('text-secondary', !active);
+      });
+
+      try { localStorage.setItem('dathan-theme-mode', mode); } catch (e) {}
+      if (shouldAnnounce) announce(`Switched to ${isDark ? 'Dark' : 'Light'} mode.`);
+    }
+
+    function applyAccent(accent, shouldAnnounce = false) {
+      htmlEl.setAttribute('data-accent', accent);
+      document.querySelectorAll('.accent-btn').forEach(btn => {
+        const active = btn.getAttribute('data-accent-choice') === accent;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('border-accent', active);
+        btn.classList.toggle('border-2', active);
+        btn.classList.toggle('bg-subtle', active);
+      });
+      try { localStorage.setItem('dathan-theme-accent', accent); } catch (e) {}
+      if (shouldAnnounce) announce(`Accent color changed to ${accent}.`);
+    }
+
+    function closeCustomizer(restoreFocus = false) {
+      if (!customizerPopover.classList.contains('hidden')) {
+        customizerPopover.classList.add('hidden');
+        customizerBtn.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) customizerBtn.focus();
+      }
+    }
+
+    function initTheme() {
+      let savedMode = 'light';
+      let savedAccent = 'terracotta';
+      try {
+        savedMode = localStorage.getItem('dathan-theme-mode') || 'light';
+        savedAccent = localStorage.getItem('dathan-theme-accent') || 'terracotta';
+      } catch (e) {}
+      applyTheme(savedMode, false);
+      applyAccent(savedAccent, false);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      applyTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark', true);
+    });
+
+    customizerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = customizerPopover.classList.contains('hidden');
+      customizerPopover.classList.toggle('hidden', !willOpen);
+      customizerBtn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) customizerClose.focus();
+    });
+
+    customizerClose.addEventListener('click', () => closeCustomizer(true));
+
+    document.addEventListener('click', (e) => {
+      if (!customizerPopover.contains(e.target) && !customizerBtn.contains(e.target)) {
+        closeCustomizer(false);
+      }
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-mode'), true));
+    });
+
+    document.querySelectorAll('.accent-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyAccent(btn.getAttribute('data-accent-choice'), true));
+    });
+
+    // Global Escape Key Handler for Modals & Popovers
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!modal.classList.contains('hidden')) {
+          closeProjectModal();
+        } else if (!customizerPopover.classList.contains('hidden')) {
+          closeCustomizer(true);
+        }
+      }
+    });
+
+    // ==================== INTERACTIVE EXTRAS ====================
+    // Mobile Menu
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const menuOpenIcon = document.getElementById('menu-open-icon');
+    const menuCloseIcon = document.getElementById('menu-close-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!hidden));
+      menuOpenIcon.classList.toggle('hidden', !hidden);
+      menuCloseIcon.classList.toggle('hidden', hidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        menuOpenIcon.classList.remove('hidden');
+        menuCloseIcon.classList.add('hidden');
+      });
+    });
+
+    // Web Speech API Pronunciation
+    document.getElementById('pronounce-btn').addEventListener('click', () => {
+      try {
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance('Day-thun');
+          u.rate = 0.92;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(u);
+          announce('Pronouncing Dathan as Day-thun.');
+        }
+      } catch (e) {}
+    });
+
+    // Copy Email with Accessible Toast
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const email = 'langd4@rpi.edu';
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        window.location.href = 'mailto:' + email;
+      }
+      document.body.removeChild(ta);
+
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      announce('Copied langd4@rpi.edu to clipboard.');
+      setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2500);
+    });
+
+    // Scroll Reveal Observer
+    function initReveal() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = document.querySelectorAll('.reveal');
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(el => observer.observe(el));
+    }
+
+    // Initialize Everything on DOM Ready
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      initTheme();
+      renderExperience();
+      renderProjects();
+      renderEducation();
+      renderClubsAndAwards();
+      renderSkills();
+      initReveal();
+      initHeroParallax();
+    });
+  </script>
+</body>
+</html>
