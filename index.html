@@ -1,184 +1,1575 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Merriweather:wght@300;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;600;800&family=Merriweather:wght@300;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/home.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>
-        Dathan Lang's Website | Home
-    </title>
-    <link id="favicon" rel="icon" type="image/x-icon" href="resources/images/siteIconClear.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dathan Lang | Portfolio</title>
+  <link rel="icon" type="image/png" href="resources/images/favicon-32x32.png" />
+  <meta name="description" content="Personal portfolio of Dathan Lang — CS & ITWS Student at RPI, Incoming Software Engineering Intern at Western Digital and Vanguard, Jazz Pianist, and Competitive Scrabbler." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Dictionary Serif), Plus Jakarta Sans (Clean UI), JetBrains Mono (IPA & Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormor ant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==================== EDITORIAL WCAG 2.1 AA THEME VARIABLES ==================== */
+    :root {
+      /* Light Mode: Crisp Editorial Ivory */
+      --bg-page: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F0EB;
+      --border-strong: #CBD5E1;
+      --border-soft: #E5E7EB;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+
+      /* Default Accent: Cobalt Ink */
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #DBEAFE;
+      --accent-text: #1E40AF;
+      --accent-on-solid: #FFFFFF;
+      --focus-ring: #2563EB;
+
+      /* Dynamic Hero Top Gradient & Highlight */
+      --hero-glow: rgba(37, 99, 235, 0.36);
+      --hero-glow-edge: rgba(29, 78, 216, 0.22);
+      --hero-accent-text: #93C5FD;
+    }
+
+    html.dark {
+      /* Dark Mode: Crisp High-Contrast Obsidian Slate */
+      --bg-page: #0B0E14;
+      --bg-card: #131822;
+      --bg-subtle: #1C2331;
+      --border-strong: #334155;
+      --border-soft: #222B3B;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      /* Default Accent Dark: Luminous Cobalt */
+      --accent: #60A5FA;
+      --accent-hover: #93C5FD;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --accent-text: #93C5FD;
+      --accent-on-solid: #0B0E14;
+      --focus-ring: #93C5FD;
+    }
+
+    /* Accent Preset: Crimson Stamp */
+    [data-accent="crimson"] {
+      --accent: #B91C1C;
+      --accent-hover: #991B1B;
+      --accent-soft: #FEE2E2;
+      --accent-text: #991B1B;
+      --accent-on-solid: #FFFFFF;
+      --focus-ring: #DC2626;
+      --hero-glow: rgba(220, 38, 38, 0.38);
+      --hero-glow-edge: rgba(185, 28, 28, 0.24);
+      --hero-accent-text: #FCA5A5;
+    }
+    html.dark[data-accent="crimson"] {
+      --accent: #F87171;
+      --accent-hover: #FCA5A5;
+      --accent-soft: rgba(248, 113, 113, 0.16);
+      --accent-text: #FCA5A5;
+      --accent-on-solid: #0B0E14;
+      --focus-ring: #FCA5A5;
+    }
+
+    /* Accent Preset: Emerald Folio */
+    [data-accent="emerald"] {
+      --accent: #047857;
+      --accent-hover: #065F46;
+      --accent-soft: #D1FAE5;
+      --accent-text: #065F46;
+      --accent-on-solid: #FFFFFF;
+      --focus-ring: #059669;
+      --hero-glow: rgba(5, 150, 105, 0.38);
+      --hero-glow-edge: rgba(4, 120, 87, 0.24);
+      --hero-accent-text: #6EE7B7;
+    }
+    html.dark[data-accent="emerald"] {
+      --accent: #34D399;
+      --accent-hover: #6EE7B7;
+      --accent-soft: rgba(52, 211, 153, 0.16);
+      --accent-text: #6EE7B7;
+      --accent-on-solid: #0B0E14;
+      --focus-ring: #6EE7B7;
+    }
+
+    /* Accent Preset: Violet Press */
+    [data-accent="violet"] {
+      --accent: #6D28D9;
+      --accent-hover: #5B21B6;
+      --accent-soft: #EDE9FE;
+      --accent-text: #5B21B6;
+      --accent-on-solid: #FFFFFF;
+      --focus-ring: #7C3AED;
+      --hero-glow: rgba(124, 58, 237, 0.38);
+      --hero-glow-edge: rgba(109, 40, 217, 0.24);
+      --hero-accent-text: #C4B5FD;
+    }
+    html.dark[data-accent="violet"] {
+      --accent: #A78BFA;
+      --accent-hover: #C4B5FD;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --accent-text: #C4B5FD;
+      --accent-on-solid: #0B0E14;
+      --focus-ring: #C4B5FD;
+    }
+
+    /* ==================== BASE & SEMANTIC UTILITIES ==================== */
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .bg-page { background-color: var(--bg-page); }
+    .bg-card { background-color: var(--bg-card); }
+    .bg-subtle { background-color: var(--bg-subtle); }
+    .border-strong { border-color: var(--border-strong); }
+    .border-soft { border-color: var(--border-soft); }
+    .text-primary { color: var(--text-primary); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+
+    .bg-accent {
+      background-color: var(--accent);
+      color: var(--accent-on-solid);
+    }
+    .bg-accent:hover {
+      background-color: var(--accent-hover);
+    }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .text-accent { color: var(--accent-text); }
+    .border-accent { border-color: var(--accent); }
+    .hero-accent-text { color: var(--hero-accent-text); }
+
+    /* ==================== KEYBOARD FOCUS & INTERACTION ==================== */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 0.65rem;
+    }
+
+    .hero-focus:focus-visible {
+      outline: 3px solid var(--hero-accent-text);
+      outline-offset: 3px;
+    }
+
+    .touch-target {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    /* Distinctive Editorial Card Hover */
+    .interactive-card {
+      border: 1.5px solid var(--border-soft);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+    .interactive-card:hover,
+    .interactive-card:focus-visible {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.25);
+    }
+    html.dark .interactive-card:hover,
+    html.dark .interactive-card:focus-visible {
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.65);
+    }
+    .interactive-card .slide-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    .interactive-card:hover .slide-arrow,
+    .interactive-card:focus-visible .slide-arrow {
+      transform: translateX(5px);
+    }
+
+    /* Technical Skill Pill Hover Indicator */
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: default;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .skill-pill .skill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: var(--text-muted);
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+    .skill-pill:hover,
+    .skill-pill:focus-visible {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.22);
+    }
+    .skill-pill:hover .skill-dot,
+    .skill-pill:focus-visible .skill-dot {
+      background-color: var(--accent);
+      transform: scale(1.25);
+    }
+
+    /* Footer Link Hover Indicator */
+    .footer-link {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .footer-link .link-arrow {
+      display: inline-block;
+      opacity: 0.6;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .footer-link:hover,
+    .footer-link:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.25);
+    }
+    .footer-link:hover .link-arrow,
+    .footer-link:focus-visible .link-arrow {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    /* Dictionary Dotted Underline */
+    .dict-term {
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: rgba(248, 250, 252, 0.55);
+    }
+
+    /* Nav Link Hover Indicator */
+    .nav-link {
+      position: relative;
+      padding: 0.5rem 0.25rem;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 2px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* ==================== FULL-BLEED HERO & DYNAMIC THEME GRADIENT ==================== */
+    .hero-section {
+      position: relative;
+      min-height: max(88vh, 620px);
+      overflow: hidden;
+      background-color: #0B0E14;
+    }
+
+    /* Clean architectural fallback that adapts to the active accent */
+    .hero-fallback {
+      background:
+        radial-gradient(circle at 80% 15%, var(--hero-glow), transparent 55%),
+        linear-gradient(155deg, #1E293B 0%, #0F172A 55%, #0B0E14 100%);
+    }
+
+    /* Dynamic top accent gradient + high-contrast obsidian scrim (>= 9:1 contrast for crisp white text) */
+    .hero-scrim {
+      background:
+        linear-gradient(
+          180deg,
+          var(--hero-glow) 0%,
+          var(--hero-glow-edge) 24%,
+          rgba(11, 14, 20, 0.15) 58%,
+          rgba(11, 14, 20, 0.92) 100%
+        ),
+        linear-gradient(
+          95deg,
+          rgba(11, 14, 20, 0.93) 0%,
+          rgba(11, 14, 20, 0.80) 52%,
+          rgba(11, 14, 20, 0.42) 100%
+        );
+      transition: background 0.35s ease;
+    }
+
+    .hero-bg-layer {
+      will-change: transform;
+      transition: opacity 0.4s ease;
+    }
+
+    .hero-content-layer {
+      will-change: transform, opacity;
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      background-color: var(--accent);
+      color: var(--accent-on-solid);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    ::selection {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal,
+      .interactive-card,
+      .skill-pill,
+      .footer-link,
+      .slide-arrow,
+      .hero-bg-layer,
+      .hero-content-layer {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
+<body class="font-sans antialiased min-h-screen">
 
-<body>
-    <aside id="sidebar" aria-label="Sidebar">
-        <div class="sidebar-header">
-            <h4>Dathan Lang</h4>
-            <label class="switch">
-                <input id="dark-toggle" type="checkbox" aria-label="Toggle dark mode">
-                <span class="slider"></span>
-            </label>
+  <!-- Skip to Main Content Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Screen Reader Live Status Announcer -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-page/95 backdrop-blur-md border-b border-soft transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Home Link -->
+      <a href="#hero" class="touch-target inline-flex items-center font-serif font-bold text-2xl tracking-wide text-primary hover:text-accent transition-colors">
+        <span>DATHAN</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-semibold text-secondary">
+        <a href="#experience" class="nav-link hover:text-accent transition-colors">Experience</a>
+        <a href="#projects" class="nav-link hover:text-accent transition-colors">Projects</a>
+        <a href="#education" class="nav-link hover:text-accent transition-colors">Education</a>
+        <a href="#clubs" class="nav-link hover:text-accent transition-colors">Clubs &amp; Awards</a>
+        <a href="#skills" class="nav-link hover:text-accent transition-colors">Skills</a>
+      </nav>
+
+      <!-- Right Controls: Light/Dark Toggle + Theme Customizer + Mobile Menu -->
+      <div class="flex items-center gap-2 relative">
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Switch to Dark Mode"
+          title="Toggle Light / Dark Mode"
+          class="touch-target inline-flex items-center justify-center rounded-xl bg-card border border-strong text-primary hover:border-accent hover:bg-subtle transition-all"
+        >
+          <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button
+          id="customizer-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="customizer-popover"
+          aria-label="Customize Theme and Accent Color"
+          class="touch-target inline-flex items-center gap-2 px-3.5 rounded-xl bg-card border border-strong text-xs font-bold text-primary hover:border-accent hover:bg-subtle transition-all"
+        >
+          <span class="w-3.5 h-3.5 rounded-full bg-accent border border-strong" aria-hidden="true"></span>
+          <span class="hidden sm:inline">Theme</span>
+        </button>
+
+        <!-- Theme Customizer Popover -->
+        <div
+          id="customizer-popover"
+          role="dialog"
+          aria-label="Theme Customizer"
+          class="hidden absolute right-0 top-14 w-68 sm:w-72 rounded-2xl bg-card border-2 border-strong shadow-2xl p-4 z-50"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-secondary">Appearance</span>
+            <button
+              id="customizer-close"
+              type="button"
+              aria-label="Close theme customizer"
+              class="touch-target inline-flex items-center justify-center -mr-2 rounded-xl text-secondary hover:text-primary hover:bg-subtle transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Light / Dark Mode Switcher -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-subtle border border-soft mb-4" role="group" aria-label="Color Mode">
+            <button type="button" data-mode="light" class="mode-btn min-h-[40px] rounded-lg text-xs font-bold transition-all">
+              ☀ Light
+            </button>
+            <button type="button" data-mode="dark" class="mode-btn min-h-[40px] rounded-lg text-xs font-bold transition-all">
+              ☾ Dark
+            </button>
+          </div>
+
+          <!-- 4 Editorial Ink Accent Presets -->
+          <span class="block text-xs font-bold uppercase tracking-wider text-secondary mb-2.5">Editorial Ink</span>
+          <div class="grid grid-cols-2 gap-2" role="group" aria-label="Accent Color">
+            <button type="button" data-accent-choice="cobalt" class="accent-btn min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl border border-strong bg-page hover:border-accent hover:bg-subtle text-xs font-semibold text-primary transition-all">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#2563EB;" aria-hidden="true"></span>
+              <span>Cobalt Ink</span>
+            </button>
+            <button type="button" data-accent-choice="crimson" class="accent-btn min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl border border-strong bg-page hover:border-accent hover:bg-subtle text-xs font-semibold text-primary transition-all">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#DC2626;" aria-hidden="true"></span>
+              <span>Crimson</span>
+            </button>
+            <button type="button" data-accent-choice="emerald" class="accent-btn min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl border border-strong bg-page hover:border-accent hover:bg-subtle text-xs font-semibold text-primary transition-all">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#059669;" aria-hidden="true"></span>
+              <span>Emerald</span>
+            </button>
+            <button type="button" data-accent-choice="violet" class="accent-btn min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl border border-strong bg-page hover:border-accent hover:bg-subtle text-xs font-semibold text-primary transition-all">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#7C3AED;" aria-hidden="true"></span>
+              <span>Violet</span>
+            </button>
+          </div>
         </div>
-        <hr>
-        <div id="about-me">
-            <h3><strong>About Me</strong></h3>
-            <p> 👋 Hey, I'm Dathan and welcome to my website. Feel free to poke around and look at some of my projects! </p>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle Navigation Menu"
+          class="md:hidden touch-target inline-flex items-center justify-center rounded-xl bg-card border border-strong text-primary hover:border-accent hover:bg-subtle transition-all"
+        >
+          <svg id="menu-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden md:hidden bg-card border-b border-strong px-4 py-3 space-y-1 text-sm font-semibold text-secondary">
+      <a href="#experience" class="mobile-link flex items-center min-h-[44px] px-3 rounded-xl hover:bg-subtle hover:text-accent transition-colors">Experience</a>
+      <a href="#projects" class="mobile-link flex items-center min-h-[44px] px-3 rounded-xl hover:bg-subtle hover:text-accent transition-colors">Projects</a>
+      <a href="#education" class="mobile-link flex items-center min-h-[44px] px-3 rounded-xl hover:bg-subtle hover:text-accent transition-colors">Education</a>
+      <a href="#clubs" class="mobile-link flex items-center min-h-[44px] px-3 rounded-xl hover:bg-subtle hover:text-accent transition-colors">Clubs &amp; Awards</a>
+      <a href="#skills" class="mobile-link flex items-center min-h-[44px] px-3 rounded-xl hover:bg-subtle hover:text-accent transition-colors">Skills</a>
+    </nav>
+  </header>
+
+  <!-- ==================== FULL-BLEED DICTIONARY-ENTRY HERO SECTION ==================== -->
+  <section id="hero" class="hero-section hero-fallback flex flex-col justify-end" aria-label="Introduction">
+    <!-- Full-Bleed Background Photo Layer (Parallax on Scroll) -->
+    <div id="hero-bg-layer" class="hero-bg-layer absolute inset-0 z-0">
+      <img
+        id="hero-cover-img"
+        src="resources/images/Dathan_Lang_Cover.jpeg"
+        alt="Dathan Lang"
+        class="w-full h-full object-cover"
+        style="object-position: center 22%;"
+      />
+    </div>
+
+    <!-- Dynamic Theme-Tinted Obsidian Scrim -->
+    <div class="hero-scrim absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Overlaid Dictionary Entry Content -->
+    <div id="hero-content-layer" class="hero-content-layer relative z-20 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-24 pb-16 sm:pb-20">
+      <div class="max-w-2xl space-y-6">
+        <!-- Word Headword + Pronunciation Audio Button -->
+        <div class="flex items-center gap-4">
+          <h1 class="font-serif text-5xl sm:text-7xl font-medium tracking-[0.08em] text-[#F8FAFC] leading-none">
+            DATHAN
+          </h1>
+          <button
+            id="pronounce-btn"
+            type="button"
+            aria-label="Pronounce Dathan"
+            title="Listen to pronunciation: Day-thun"
+            class="hero-focus touch-target w-12 h-12 rounded-full inline-flex items-center justify-center bg-[#F8FAFC]/15 hover:bg-[#F8FAFC]/25 border border-[#F8FAFC]/35 text-[#F8FAFC] backdrop-blur-xs transition-all shadow-lg"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+          </button>
         </div>
-        <hr>
-            <div id="navigation">
-            <h3><strong>Navigation</strong></h3>
-            <ul>
-                <li>
-                    <a href="#"> 
-                        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 10.5 12 3l9 7.5"/>
-                            <path d="M5 9.5V21h14V9.5"/>
-                        </svg>Home
-                    </a>
-                </li>
-                <li>
-                    <a href="projects.html">
-                        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8">
-                            <rect x="3" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="3" width="7" height="7" rx="1"/>
-                            <rect x="3" y="14" width="7" height="7" rx="1"/>
-                            <rect x="14" y="14" width="7" height="7" rx="1"/>
-                        </svg>Projects
-                    </a>
-                </li>
-                <li>
-                    <a href="contacts.html">
-                        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8">
-                            <path d="M4 7h16M4 12h16M4 17h16"/>
-                        </svg>Contact
-                    </a>
-                </li>
-            </ul>
+
+        <!-- Dictionary Entry Body with Vertical Left Rule -->
+        <div class="border-l-2 border-[#94A3B8]/80 pl-5 sm:pl-6 space-y-4">
+          <!-- Phonetic IPA + Part of Speech -->
+          <div class="flex flex-wrap items-baseline gap-4">
+            <span class="font-mono text-sm sm:text-base italic text-[#CBD5E1]">/ˈdeɪθən/</span>
+            <span class="font-serif italic text-lg sm:text-xl hero-accent-text transition-colors duration-300">proper noun</span>
+          </div>
+
+          <!-- Numbered Definitions -->
+          <ol class="space-y-3 text-base sm:text-lg leading-relaxed text-[#F1F5F9] font-normal list-decimal list-outside ml-5 marker:text-[#94A3B8] marker:font-serif">
+            <li>
+              A CS and ITWS student studying @ RPI with a passion for systems, web development, AI/ML, and all things tech—incoming SWE Intern at Western Digital &amp; Vanguard.
+            </li>
+            <li>
+              Jazz pianist and member of <span class="dict-term font-medium text-white">Totally Confused</span>, who is also a competitive <span class="dict-term font-medium text-white">Scrabble player</span> with a penchant for obscure words and strategy.
+            </li>
+            <li>
+              Not Nathan. <span aria-label="melting face emoji">🫠</span>
+            </li>
+          </ol>
         </div>
-        <hr>
-        <div id="socials">
-            <h3><strong>Stay Connected</strong></h3>
-            <ul>
-                <li><a href="https://woogles.io/profile/dathanl" aria-label="Woogles profile">
-                    <!-- simple globe SVG -->
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20"></path></svg>
-                    Woogles
-                </a></li>
-                <li><a href="https://www.linkedin.com/in/dathanl/" aria-label="LinkedIn">
-                    <!-- briefcase SVG -->
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 3h-8v4h8z"></path></svg>
-                    LinkedIn
-                </a></li>
-                <li><a href="https://github.com/atypicality" aria-label="GitHub">
-                    <!-- GitHub octopus mark -->
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.14-1.11-1.44-1.11-1.44-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.93 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02.8-.22 1.65-.33 2.5-.33.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.83-2.34 4.68-4.57 4.92.36.31.68.93.68 1.88v2.79c0 .26.18.58.69.48C19.14 20.16 22 16.42 22 12c0-5.52-4.48-10-10-10z"></path></svg>
-                    GitHub
-                </a></li>
-            </ul>
+
+        <!-- Editorial Sub-Caption -->
+        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-[#CBD5E1] pt-1">
+          CS &amp; ITWS @ Rensselaer Polytechnic Institute
+        </p>
+
+        <!-- Primary CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="resources/pdf/resume_lang.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hero-focus touch-target inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#E2E8F0] text-[#0F172A] text-sm font-bold shadow-lg transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>View Resume</span>
+          </a>
+
+          <a
+            href="#projects"
+            class="hero-focus touch-target inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0B0E14]/65 hover:bg-[#0B0E14]/90 border-2 border-[#F8FAFC]/70 hover:border-[#F8FAFC] text-[#F8FAFC] text-sm font-bold backdrop-blur-xs transition-all"
+          >
+            <span>Explore Projects</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
-    </aside>
+      </div>
+    </div>
 
-    <main id="main-content">
-        <section class="hero">
-            <div class="hero-left">
-                <div class="dictionary-card">
-                    <h1 class="word-title">
-                        DATHAN
-                        <button
-                            class="pronunciation-button"
-                            aria-label="Hear pronunciation of Dathan"
-                            onclick="new Audio('resources/audio/DathanPronunciation.mp3').play()">
-                            <span>🔊</span>
-                        </button>
-                    </h1>
-                    <div class="dictionary-entry">
-                        <span class="pronunciation">/ˈdeɪθən/</span>
-                        <span class="part-of-speech">proper noun</span>
+    <!-- Bottom Bar inside Hero: Scroll to Explore -->
+    <div class="relative z-20 max-w-5xl w-full mx-auto px-4 sm:px-6 pb-6 flex items-center">
+      <a
+        href="#experience"
+        class="hero-focus touch-target inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B0E14]/65 hover:bg-[#0B0E14]/90 border border-[#F8FAFC]/35 text-[#F8FAFC] text-xs font-semibold tracking-wide backdrop-blur-xs transition-all"
+      >
+        <span>Scroll to explore</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
 
-                        <ol>
-                            <li>
-                                A CS and ITWS student studying @ RPI with a passion for web development, AI/ML, and all things tech.
-                            </li>
+  <!-- ==================== MAIN CONTENT (EDITORIAL SINGLE-COLUMN) ==================== -->
+  <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6">
 
-                            <li>
-                                Jazz pianist and member of 
-                                <a href="https://www.instagram.com/were.totally.confused/" target="_blank" rel="noopener noreferrer">
-                                    Totally Confused
-                                </a>, who also is a competitive <a href="https://www.cross-tables.com/results.php?playerid=27205" target="_blank" rel="noopener noreferrer">
-                                    Scrabble player
-                                </a> with a penchant for obscure words and strategy.
-                            </li>
-                            <li>
-                                Not Nathan. 🫠
-                            </li>
-                        </ol>
-                    </div>
+    <!-- ==================== 01. EXPERIENCE SECTION ==================== -->
+    <section id="experience" class="py-16 sm:py-20" aria-labelledby="experience-heading">
+      <div class="mb-10 reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent">01 · Career</span>
+        <h2 id="experience-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-primary mt-1">Experience</h2>
+        <div class="w-14 h-0.5 bg-accent mt-3" aria-hidden="true"></div>
+      </div>
 
-                    <p class="subtitle">
-                        CS & ITWS @ Rensselaer Polytechnic Institute
-                    </p>
+      <div id="experience-container" class="space-y-6">
+        <!-- Populated from PORTFOLIO_DATA.experience -->
+      </div>
+    </section>
+
+    <hr class="border-soft" />
+
+    <!-- ==================== 02. PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-16 sm:py-20" aria-labelledby="projects-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10 reveal">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent">02 · Selected Work</span>
+          <h2 id="projects-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-primary mt-1">Projects</h2>
+          <div class="w-14 h-0.5 bg-accent mt-3" aria-hidden="true"></div>
+        </div>
+        <p class="text-sm text-secondary font-medium">Select any project card to view full details &amp; highlights.</p>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated from PORTFOLIO_DATA.projects -->
+      </div>
+    </section>
+
+    <hr class="border-soft" />
+
+    <!-- ==================== 03. EDUCATION SECTION ==================== -->
+    <section id="education" class="py-16 sm:py-20" aria-labelledby="education-heading">
+      <div class="mb-10 reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent">03 · Academics</span>
+        <h2 id="education-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-primary mt-1">Education</h2>
+        <div class="w-14 h-0.5 bg-accent mt-3" aria-hidden="true"></div>
+      </div>
+
+      <div id="education-container" class="reveal">
+        <!-- Populated from PORTFOLIO_DATA.education -->
+      </div>
+    </section>
+
+    <hr class="border-soft" />
+
+    <!-- ==================== 04. CLUBS, EXTRACURRICULARS & AWARDS SECTION ==================== -->
+    <section id="clubs" class="py-16 sm:py-20" aria-labelledby="clubs-heading">
+      <div class="mb-10 reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent">04 · Community &amp; Recognition</span>
+        <h2 id="clubs-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-primary mt-1">Clubs &amp; Awards</h2>
+        <div class="w-14 h-0.5 bg-accent mt-3" aria-hidden="true"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Extracurriculars & Leadership -->
+        <div class="bg-card border border-soft rounded-2xl p-6 sm:p-7 shadow-xs reveal">
+          <h3 class="font-serif text-2xl font-semibold text-primary mb-5 flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>Extracurriculars</span>
+          </h3>
+          <div id="clubs-list" class="space-y-4">
+            <!-- Populated from PORTFOLIO_DATA.clubs -->
+          </div>
+        </div>
+
+        <!-- Honors & Awards -->
+        <div class="bg-card border border-soft rounded-2xl p-6 sm:p-7 shadow-xs reveal">
+          <h3 class="font-serif text-2xl font-semibold text-primary mb-5 flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>Honors &amp; Awards</span>
+          </h3>
+          <div id="awards-list" class="space-y-4">
+            <!-- Populated from PORTFOLIO_DATA.awards -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-soft" />
+
+    <!-- ==================== 05. TECHNICAL SKILLS SECTION ==================== -->
+    <section id="skills" class="py-16 sm:py-20" aria-labelledby="skills-heading">
+      <div class="mb-10 reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent">05 · Toolkit</span>
+        <h2 id="skills-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-primary mt-1">Technical Skills</h2>
+        <div class="w-14 h-0.5 bg-accent mt-3" aria-hidden="true"></div>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+        <!-- Populated from PORTFOLIO_DATA.skills -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CONTACT & FOOTER SECTION ==================== -->
+  <footer id="contact" class="mt-8 bg-card border-t border-soft">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 text-center">
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary mb-2">Let's Connect</h2>
+      <p class="text-sm sm:text-base text-secondary max-w-md mx-auto mb-7">
+        Always happy to chat about software engineering, internships, jazz piano, or a friendly game of Scrabble.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-9">
+        <button
+          id="copy-email-btn"
+          type="button"
+          class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-sm font-bold shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>langd4@rpi.edu</span>
+        </button>
+
+        <a
+          href="https://www.linkedin.com/in/dathanl/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-page border border-strong text-primary text-sm font-bold"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+          <span>LinkedIn</span>
+          <span class="link-arrow text-xs" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href="https://github.com/atypicality"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-page border border-strong text-primary text-sm font-bold"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+          <span class="link-arrow text-xs" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href="resources/pdf/resume_lang.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-page border border-strong text-primary text-sm font-bold"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Resume</span>
+          <span class="link-arrow text-xs" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p class="font-mono text-xs text-muted">
+        &copy; <span id="current-year"></span> Dathan Lang · Built with WCAG 2.1 AA accessibility.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-card border-2 border-strong rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <button
+        id="modal-close-btn"
+        type="button"
+        aria-label="Close project details"
+        class="touch-target absolute top-4 right-4 inline-flex items-center justify-center rounded-xl text-secondary hover:text-primary hover:bg-subtle transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-4 mb-4 pr-12">
+        <div id="modal-logo" class="shrink-0"></div>
+        <div>
+          <div id="modal-award" class="mb-1"></div>
+          <h3 id="modal-title" class="font-serif text-3xl font-semibold text-primary"></h3>
+          <p id="modal-date" class="font-mono text-xs font-medium text-muted mt-0.5"></p>
+        </div>
+      </div>
+
+      <div id="modal-tags" class="flex flex-wrap gap-2 mb-5"></div>
+      <p id="modal-desc" class="text-sm sm:text-base text-primary font-medium leading-relaxed mb-4"></p>
+      <ul id="modal-highlights" class="space-y-2.5 text-sm text-secondary mb-6"></ul>
+      <div id="modal-links" class="flex flex-wrap gap-3 pt-4 border-t border-soft"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-accent text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    Copied langd4@rpi.edu to clipboard!
+  </div>
+
+  <!-- ==================== PORTFOLIO DATA & INTERACTIVE LOGIC ==================== -->
+  <script>
+    const PORTFOLIO_DATA = {
+      experience: [
+        {
+          company: "Vanguard",
+          role: "Incoming Software Engineering Intern",
+          location: "Malvern, PA",
+          dates: "May 2027 – Aug 2027",
+          badge: "Incoming · Summer 2027",
+          logoUrl: "https://yt3.googleusercontent.com/X2V0rmIBsW1oLQypZfqBfEkuOtv8gD7kmIj3F19WCyhe1Oz_x4Mf9x43rA-C2Wu8I-W-yrn9zDs=s900-c-k-c0x00ffffff-no-rj",
+          fallbackInitials: "VG",
+          fallbackColor: "#96151D",
+          bullets: [
+            "Incoming Summer 2027 Software Engineering Intern."
+          ]
+        },
+        {
+          company: "Western Digital",
+          role: "Incoming Software Engineering Intern",
+          location: "Rochester, MN",
+          dates: "Jan 2027 – May 2027",
+          badge: "Incoming · Spring 2027",
+          logoUrl: "https://www.google.com/s2/favicons?domain=westerndigital.com&sz=128",
+          fallbackInitials: "WD",
+          fallbackColor: "#005EB8",
+          bullets: [
+            "Incoming Spring 2027 Software Engineering Intern focusing on hard disk drive systems."
+          ]
+        },
+        {
+          company: "OPEX Corporation (Warehouse Automation)",
+          role: "Software Engineering Intern, Time-Critical",
+          location: "Moorestown, NJ",
+          dates: "May 2026 – Aug 2026",
+          badge: null,
+          logoUrl: "https://www.google.com/s2/favicons?domain=opex.com&sz=128",
+          fallbackInitials: "OP",
+          fallbackColor: "#003B71",
+          bullets: [
+            "Engineered a multi-threaded C++ statistics monitoring system with concurrent data structures for real-time mail delivery flow metrics.",
+            "Optimized core scheduling algorithms and memory utilization for time-critical warehouse automation workloads exceeding 10,000 pieces/hour."
+          ]
+        },
+        {
+          company: "OPEX Corporation (Document & Mail Automation)",
+          role: "Software Engineering Intern",
+          location: "Moorestown, NJ",
+          dates: "May 2025 – Aug 2025",
+          badge: null,
+          logoUrl: "https://www.google.com/s2/favicons?domain=opex.com&sz=128",
+          fallbackInitials: "OP",
+          fallbackColor: "#003B71",
+          bullets: [
+            "Developed a high-performance C++ encoder manager for EAGLE using AES and Blowfish encryption processing over 16,000 log entries/hour.",
+            "Led Falcon+ pipeline optimization to resolve job synchronization errors and maximize memory management.",
+            "Overhauled CertainScan GUI to integrate personalized paper coloring settings and streamline real-time operator print jobs."
+          ]
+        }
+      ],
+
+      projects: [
+        {
+          id: "litterally-trash",
+          title: "Litter-ally Trash",
+          date: "Oct 2026",
+          award: "Big Red Hacks Best Hardware Hack · Top 5 Overall",
+          logoUrl: "resources/images/LitterallyTrashLogo.png",
+          tags: ["C++", "Arduino", "Raspberry Pi", "OpenCV", "MediaPipe", "xAI Grok", "Bluetooth"],
+          shortDesc: "Autonomous 4-motor mecanum-wheel waste bin that navigates to you on command via hand-gesture tracking and voice control.",
+          highlights: [
+            "Won #1 Best Hardware Hack and placed Top 5 Overall at Cornell University's Big Red Hacks (Oct 2026).",
+            "Engineered omnidirectional 4-motor mecanum-wheel drive control in C++ (Arduino AccelStepper) paired with Raspberry Pi Bluetooth serial communication.",
+            "Integrated real-time OpenCV & MediaPipe gesture tracking alongside xAI Grok voice commands for hands-free summoning."
+          ],
+          links: [
+            { label: "View on Devpost", url: "https://devpost.com/software/litter-ally-trash" }
+          ]
+        },
+        {
+          id: "trailmate",
+          title: "TrailMate",
+          date: "Feb – Mar 2026",
+          award: "HenHack Best Use of Snowflake AI",
+          logoUrl: "resources/images/trailmate.png",
+          tags: ["JavaScript", "Node.js", "MapBox", "Supabase", "Snowflake Cortex", "AR", "ElevenLabs"],
+          shortDesc: "Accessibility-focused AI campus walking & AR navigation platform guiding students along safe, barrier-free routes.",
+          highlights: [
+            "Won HenHack Best Use of Snowflake AI (Feb–Mar 2026).",
+            "Leveraged Snowflake Cortex to analyze live routes and identify optimal, accessible campus walking paths.",
+            "Deployed Augmented Reality and ElevenLabs to provide personalized language and audiovisual guidance."
+          ],
+          links: [
+            { label: "View on Devpost", url: "https://devpost.com/software/trailmate" }
+          ]
+        },
+        {
+          id: "bytebites",
+          title: "ByteBites",
+          date: "Nov 2025",
+          award: "HackRPI Best Data Science Hack",
+          logoUrl: "resources/images/ByteBiteLogo.png",
+          tags: ["React", "Node.js", "SQL", "HTML/CSS", "JavaScript"],
+          shortDesc: "Dynamic student meal prepping & dining hall nutrition app personalized to dietary restrictions and health goals.",
+          highlights: [
+            "Won HackRPI Best Data Science Hack (Nov 2025).",
+            "Built an automated extraction pipeline to transform campus dining hall data into structured meal plans.",
+            "Designed a personalized dashboard tailored to dietary restrictions, nutrition macros, and student health goals."
+          ],
+          links: [
+            { label: "View on Devpost", url: "https://devpost.com/software/bytebite-5ohg82" }
+          ]
+        },
+        {
+          id: "fred",
+          title: "FRED Quantum ML",
+          date: "2025",
+          award: null,
+          logoUrl: "resources/images/qiskitLogo.png",
+          tags: ["Python", "Quantum ML", "Qiskit", "NumPy", "pandas"],
+          shortDesc: "Quantum Machine Learning simulation predicting National Unemployment data from the Federal Reserve Bank of St. Louis using Variational Quantum Classifiers.",
+          highlights: [
+            "Implemented a Variational Quantum Classifier (VQC) pipeline to model macroeconomic indicators from FRED.",
+            "Evaluated quantum feature maps against classical baselines on historical National Unemployment time-series data."
+          ],
+          links: [
+            { label: "View on GitHub", url: "https://github.com/dwskcw/AQC-S26" }
+          ]
+        }
+      ],
+
+      education: {
+        school: "Rensselaer Polytechnic Institute",
+        degree: "B.S. in Computer Science & Information Technology and Web Science (ITWS)",
+        location: "Troy, NY",
+        graduation: "Expected May 2028",
+        gpa: "3.8 / 4.0",
+        logoUrl: "https://www.google.com/s2/favicons?domain=rpi.edu&sz=128",
+        coursework: [
+          "Data Structures & Algorithms",
+          "Computer Architecture & OS",
+          "Web Systems Development",
+          "Parallel Programming",
+          "Database Systems",
+          "Intro to AI",
+          "Math Foundations of ML"
+        ]
+      },
+
+      clubs: [
+        {
+          name: "Undergraduate Data Structures TA",
+          role: "Rensselaer Polytechnic Institute",
+          details: "I mentor students, hold office hours, and support C++ data structures coursework."
+        },
+        {
+          name: "Chinese American Student Association",
+          role: "Performance Coordinator",
+          details: "I manage and direct events to spread Chinese culture and am involved in bringing performances to the annual CASA Formal."
+        },
+        {
+          name: "Rensselaer Music Association",
+          role: "Security Coordinator & Bandleader",
+          details: "I coordinate access to the J-Building for musical practices and while also running my own Japanese Pop Band UTA on the side."
+        }
+      ],
+
+      awards: [
+        { title: "3× Hackathon Winner", year: "2025 – 2026" },
+        { title: "Gamma Nu Eta (ITWS Honor Society)", year: "2026" },
+        { title: "Dean's Honor List", year: "2024 – Present" },
+        { title: "Rensselaer Medalist", year: "2024" },
+        { title: "2× U.S. Candidate at World Youth Scrabble Championship", year: "2022 – 2023" }
+      ],
+
+      skills: [
+        {
+          category: "Languages",
+          items: ["C/C++", "Java", "Python", "SQL (Postgres)", "JavaScript", "TypeScript", "HTML/CSS", "PHP"]
+        },
+        {
+          category: "Frameworks",
+          items: ["React", "Node.js", "Next.js", "JUnit", "Express.js", "FastAPI", "Flutter"]
+        },
+        {
+          category: "Developer Tools",
+          items: ["Git", "Docker", "Plastic SCM", "VS Code", "Visual Studio", "PyCharm", "IntelliJ", "Eclipse"]
+        },
+        {
+          category: "Libraries",
+          items: ["pandas", "NumPy", "Matplotlib", "scikit-learn", "Boost", "OpenCV", "MediaPipe"]
+        }
+      ]
+    };
+
+    // ==================== ACCESSIBILITY HELPER ====================
+    function announce(message) {
+      const el = document.getElementById('sr-announcer');
+      if (!el) return;
+      el.textContent = '';
+      setTimeout(() => { el.textContent = message; }, 40);
+    }
+
+    // ==================== INLINE SVG LOGOS & FALLBACKS ====================
+    function getRpiFallbackSvg() {
+      return `
+        <svg viewBox="0 0 48 48" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RPI Crest">
+          <path d="M24 4L40 10V23C40 33.5 33 41.2 24 44C15 41.2 8 33.5 8 23V10L24 4Z" fill="#D6001C"/>
+          <path d="M24 8L36 12.5V23C36 31.2 30.7 37.3 24 39.8C17.3 37.3 12 31.2 12 23V12.5L24 8Z" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.85"/>
+          <text x="24" y="27.5" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-weight="700" font-size="11.5">RPI</text>
+        </svg>
+      `;
+    }
+
+    function getCompanyFallbackSvg(initials, color) {
+      return `
+        <svg viewBox="0 0 48 48" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${initials} Logo">
+          <rect width="48" height="48" rx="10" fill="${color}"/>
+          <text x="24" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="15">${initials}</text>
+        </svg>
+      `;
+    }
+
+    function getProjectLogoSvg(id) {
+      if (id === 'litterally-trash') {
+        return `
+          <svg viewBox="0 0 48 48" class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Litter-ally Trash Logo">
+            <rect width="48" height="48" rx="11" fill="#0F172A"/>
+            <path d="M15 16h18M19 16v-2.5a1.5 1.5 0 011.5-1.5h7a1.5 1.5 0 011.5 1.5V16" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17 16l1.5 17a2 2 0 002 1.8h7a2 2 0 002-1.8L31 16" stroke="#F8FAFC" stroke-width="2" stroke-linejoin="round" fill="none"/>
+            <circle cx="17" cy="39" r="2.5" fill="#38BDF8"/>
+            <circle cx="31" cy="39" r="2.5" fill="#38BDF8"/>
+            <path d="M22 22v7M26 22v7" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      if (id === 'bytebites') {
+        return `
+          <svg viewBox="0 0 92 48" class="h-11 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ByteBites Logo">
+            <rect width="92" height="48" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+            <text x="10" y="22" fill="#7A1F3D" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">BYTE</text>
+            <text x="10" y="38" fill="#7A1F3D" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">BITES</text>
+            <circle cx="71" cy="24" r="13" fill="#F9E8EE" stroke="#7A1F3D" stroke-width="1.8"/>
+            <circle cx="71" cy="24" r="8.5" fill="none" stroke="#7A1F3D" stroke-width="1" stroke-dasharray="2 1.5"/>
+            <path d="M68 15v6.5m3-6.5v6.5m3-6.5v6.5M68 21.5c0 2 3 2.5 3 2.5s3-.5 3-2.5M71 24v9" stroke="#7A1F3D" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+        `;
+      }
+      if (id === 'trailmate') {
+        return `
+          <svg viewBox="0 0 48 48" class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TrailMate Logo">
+            <rect width="48" height="48" rx="11" fill="#D4E157"/>
+            <path d="M6 39Q24 33 42 39" stroke="#9E9D24" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <circle cx="17" cy="14" r="3.4" fill="#1E4E8C"/>
+            <path d="M17 18.5v9m0-6.5l-4.5 3.5m4.5-3.5l5 2.5m-5 4l-3.5 8m3.5-8l3.5 8" stroke="#1E4E8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="31.5" cy="15.5" r="3.1" fill="#2563EB"/>
+            <path d="M31.5 19.5v8.5m0-6l-4.5 2.5m4.5-2.5l4 3m-4 3.5l-3 7.5m3-7.5l3.5 7.5" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 48 48" class="w-11 h-11" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FRED Quantum ML Logo">
+          <rect width="48" height="48" rx="11" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+          <g stroke="#0F172A" stroke-width="1.5" fill="none">
+            <circle cx="24" cy="24" r="15"/>
+            <ellipse cx="24" cy="24" rx="7.5" ry="15"/>
+            <ellipse cx="24" cy="24" rx="15" ry="6"/>
+            <line x1="9" y1="24" x2="39" y2="24"/>
+            <line x1="24" y1="9" x2="24" y2="39"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderProjectLogo(proj) {
+      if (!proj.logoUrl) return getProjectLogoSvg(proj.id);
+      return `
+        <div class="h-12 min-w-[3rem] px-1.5 rounded-xl bg-white border border-soft flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+          <img
+            src="${proj.logoUrl}"
+            alt="${proj.title} logo"
+            class="h-9 w-auto max-w-[110px] object-contain"
+            onerror="this.parentElement.outerHTML = getProjectLogoSvg('${proj.id}');"
+          />
+        </div>
+      `;
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderExperience() {
+      const container = document.getElementById('experience-container');
+      container.innerHTML = PORTFOLIO_DATA.experience.map(exp => `
+        <article class="interactive-card bg-card rounded-2xl p-6 sm:p-7 shadow-xs reveal">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white border border-soft flex items-center justify-center p-1.5 shrink-0 shadow-xs">
+                <img
+                  src="${exp.logoUrl}"
+                  alt="${exp.company} logo"
+                  class="w-9 h-9 object-contain"
+                  onerror="this.parentElement.innerHTML = getCompanyFallbackSvg('${exp.fallbackInitials}', '${exp.fallbackColor}');"
+                />
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-primary">${exp.company}</h3>
+                  ${exp.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent text-xs font-bold">${exp.badge}</span>` : ''}
                 </div>
+                <p class="text-sm sm:text-base font-semibold text-accent mt-0.5">${exp.role}</p>
+              </div>
+            </div>
+            <div class="sm:text-right text-xs sm:text-sm text-muted shrink-0">
+              <p class="font-mono font-semibold text-primary">${exp.dates}</p>
+              <p class="font-medium mt-0.5">${exp.location}</p>
+            </div>
+          </div>
 
-                <div class="hero-ctas">
-                    <button onclick="location.href='https://woogles.io/profile/dathanl'">Want to Scrabble?</button>
-                    <button onclick="location.href='resume.html'">Resume</button>
-                </div>
+          <ul class="space-y-2 text-sm text-secondary leading-relaxed pl-1">
+            ${exp.bullets.map(b => `
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-bold mt-0.5" aria-hidden="true">•</span>
+                <span>${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </article>
+      `).join('');
+    }
+
+    function renderProjects() {
+      const container = document.getElementById('projects-grid');
+      container.innerHTML = PORTFOLIO_DATA.projects.map((proj, idx) => `
+        <button
+          type="button"
+          data-project-idx="${idx}"
+          class="project-card interactive-card text-left flex flex-col justify-between bg-card rounded-2xl p-6 shadow-xs reveal cursor-pointer"
+        >
+          <div class="w-full">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              ${renderProjectLogo(proj)}
+              <span class="font-mono text-xs font-medium text-muted">${proj.date}</span>
             </div>
 
-            <aside class="hero-right">
-                <!-- Add your portrait to images/portrait.jpg or update the src to your preferred image. -->
-                <div class="portrait-frame">
-                    <img src="resources/images/Dathan_Lang_Cover.jpg" alt="Portrait of Dathan" />
-                </div>
+            ${proj.award ? `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold mb-2.5">
+                ★ ${proj.award}
+              </span>
+            ` : ''}
 
-                <div class="rack-wrap">
-                     <div class="scrabble-rack">
-                        <div class="tile" role="button" tabindex="0" data-href="" data-letter="D" data-score="2"><span class="letter">D</span><span class="score">2</span></div>
-                        <div class="tile" role="button" tabindex="0" data-href="" data-letter="A" data-score="1"><span class="letter">A</span><span class="score">1</span></div>
-                        <div class="tile" role="button" tabindex="0" data-href="" data-letter="T" data-score="1"><span class="letter">T</span><span class="score">1</span></div>
-                        <div class="tile" role="button" tabindex="0" data-href="" data-letter="H" data-score="4"><span class="letter">H</span><span class="score">4</span></div>
-                        <div class="tile" role="button" tabindex="0" data-href="" data-letter="A" data-score="1"><span class="letter">A</span><span class="score">1</span></div>
-                        <div class="tile" role="button" tabindex="0" data-href="" data-letter="N" data-score="1"><span class="letter">N</span><span class="score">1</span></div>
-                    </div>
-                </div>
-            </aside>
-        </section>
+            <h3 class="font-serif text-2xl font-semibold text-primary mb-2">${proj.title}</h3>
+            <p class="text-sm text-secondary leading-relaxed mb-5">${proj.shortDesc}</p>
+          </div>
 
-        <section id="latest-projects">
-            <h2>Latest Projects</h2>
-            <div id="project-list">
-                <div class="project-item">
-                    <h3><a href="https://bytebites.tech/"> <img src="resources/images/ByteBiteLogo.png" alt="ByteBites img">ByteBites</a></h3>
-                    <p>A web app to help students meal plan and track their nutrition with campus dining halls, taking into account dietary restrictions and optimality.</p>
-                </div>
-                <div class="project-item">
-                    <h3><a href="https://www.trailmate.tech/"> <img src="resources/images/trailmate.png" alt="TrailMate img">TrailMate</a></h3>
-                    <p>An augmented reality app to guide students along safe and accessible campus routes while matching them with classmates for barrier-free journeys.</p>
-                </div>
-                <div class="project-item">
-                    <h3><a href="https://github.com/dwskcw/AQC-S26"> <img src="resources/images/qiskitLogo.png" alt="FRED Unemployment img">FRED Quantum ML </a></h3>
-                    <p>A quantum machine learning simulation to predict National Unemployment data from the Federal Reserve Bank of ST Louis using Variational Quantum Classifiers.</p>
-                </div>
+          <div class="w-full pt-4 border-t border-soft space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${proj.tags.slice(0, 4).map(t => `
+                <span class="px-2.5 py-1 rounded-lg bg-subtle border border-soft text-primary text-xs font-semibold">${t}</span>
+              `).join('')}
+              ${proj.tags.length > 4 ? `<span class="px-2 py-1 rounded-lg bg-subtle border border-soft text-secondary text-xs font-semibold">+${proj.tags.length - 4}</span>` : ''}
             </div>
-        </section>
+            <div class="flex items-center gap-1.5 text-xs font-bold text-accent">
+              <span>View details</span>
+              <span class="slide-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
 
-        <footer>
-            <p>&copy; 2026 Dathan Lang. All rights reserved.</p>
-        </footer>
-    </main>
-    <script src="js/index.js"></script>
-    <script src="js/home.js"></script>
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-project-idx'));
+          openProjectModal(PORTFOLIO_DATA.projects[idx], card);
+        });
+      });
+    }
+
+    function renderEducation() {
+      const edu = PORTFOLIO_DATA.education;
+      document.getElementById('education-container').innerHTML = `
+        <div class="interactive-card bg-card rounded-2xl p-6 sm:p-8 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-soft">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-white border border-soft flex items-center justify-center p-2 shrink-0 shadow-xs">
+                <img
+                  src="${edu.logoUrl}"
+                  alt="${edu.school} logo"
+                  class="w-10 h-10 object-contain"
+                  onerror="this.parentElement.innerHTML = getRpiFallbackSvg();"
+                />
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-primary">${edu.school}</h3>
+                <p class="text-sm sm:text-base font-semibold text-accent mt-0.5">${edu.degree}</p>
+                <p class="text-xs sm:text-sm text-muted font-medium mt-1">${edu.location}</p>
+              </div>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold">
+                ${edu.graduation}
+              </span>
+              <p class="font-mono text-sm font-bold text-primary mt-2">GPA: ${edu.gpa}</p>
+            </div>
+          </div>
+
+          <div class="pt-5">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-secondary mb-3">Relevant Coursework</h4>
+            <div class="flex flex-wrap gap-2">
+              ${edu.coursework.map(c => `
+                <span class="px-3 py-1.5 rounded-xl bg-subtle border border-soft text-xs font-semibold text-primary">${c}</span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderClubsAndAwards() {
+      document.getElementById('clubs-list').innerHTML = PORTFOLIO_DATA.clubs.map(c => `
+        <div class="pb-3.5 border-b border-soft last:border-b-0 last:pb-0">
+          <h4 class="font-bold text-primary text-sm sm:text-base">${c.name}</h4>
+          <p class="text-xs font-bold text-accent mt-0.5">${c.role}</p>
+          <p class="text-xs sm:text-sm text-secondary mt-1.5">${c.details}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('awards-list').innerHTML = PORTFOLIO_DATA.awards.map(a => `
+        <div class="flex items-start justify-between gap-4 pb-3.5 border-b border-soft last:border-b-0 last:pb-0">
+          <div class="flex items-start gap-2.5">
+            <span class="text-accent mt-0.5" aria-hidden="true">★</span>
+            <span class="text-sm sm:text-base font-semibold text-primary">${a.title}</span>
+          </div>
+          <span class="font-mono text-xs font-medium text-muted shrink-0 mt-1">${a.year}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderSkills() {
+      document.getElementById('skills-grid').innerHTML = PORTFOLIO_DATA.skills.map(group => `
+        <div class="bg-card border border-soft rounded-2xl p-6 shadow-xs">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-accent mb-3.5">${group.category}</h3>
+          <div class="flex flex-wrap gap-2">
+            ${group.items.map(item => `
+              <span tabindex="0" class="skill-pill px-3 py-1.5 rounded-xl text-xs font-semibold">
+                <span class="skill-dot" aria-hidden="true"></span>
+                <span>${item}</span>
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== HERO IMAGE FALLBACK ====================
+    const heroCoverImg = document.getElementById('hero-cover-img');
+    heroCoverImg.addEventListener('error', () => {
+      heroCoverImg.style.display = 'none';
+    });
+
+    // ==================== SCROLL-DRIVEN HERO PARALLAX ====================
+    function initHeroParallax() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      const heroEl = document.getElementById('hero');
+      const bgLayer = document.getElementById('hero-bg-layer');
+      const contentLayer = document.getElementById('hero-content-layer');
+      let ticking = false;
+
+      function updateParallax() {
+        const scrollY = window.scrollY;
+        const heroHeight = heroEl.offsetHeight || 640;
+
+        if (scrollY <= heroHeight + 120) {
+          const progress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
+          bgLayer.style.transform = `translate3d(0, ${scrollY * 0.28}px, 0) scale(${1 + progress * 0.05})`;
+          contentLayer.style.transform = `translate3d(0, ${-scrollY * 0.14}px, 0)`;
+          contentLayer.style.opacity = String(Math.max(1 - progress * 0.85, 0.15));
+        }
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    // ==================== PROJECT MODAL WITH FOCUS RESTORATION ====================
+    const modal = document.getElementById('project-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    let lastFocusedElement = null;
+
+    function openProjectModal(proj, triggerEl) {
+      lastFocusedElement = triggerEl || document.activeElement;
+
+      document.getElementById('modal-logo').innerHTML = renderProjectLogo(proj);
+      document.getElementById('modal-award').innerHTML = proj.award
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-soft text-accent text-xs font-bold">★ ${proj.award}</span>`
+        : '';
+      document.getElementById('modal-title').textContent = proj.title;
+      document.getElementById('modal-date').textContent = proj.date;
+      document.getElementById('modal-tags').innerHTML = proj.tags
+        .map(t => `<span class="px-2.5 py-1 rounded-lg bg-subtle border border-soft text-primary text-xs font-semibold">${t}</span>`)
+        .join('');
+      document.getElementById('modal-desc').textContent = proj.shortDesc;
+      document.getElementById('modal-highlights').innerHTML = proj.highlights
+        .map(h => `<li class="flex items-start gap-2.5"><span class="text-accent font-bold" aria-hidden="true">•</span><span>${h}</span></li>`)
+        .join('');
+      document.getElementById('modal-links').innerHTML = proj.links
+        .map(l => `
+          <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-sm font-bold transition-all">
+            <span>${l.label}</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      modalCloseBtn.focus();
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+
+    modalCloseBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeProjectModal(); });
+
+    // ==================== THEME & ACCENT CUSTOMIZATION ====================
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    const customizerBtn = document.getElementById('customizer-btn');
+    const customizerPopover = document.getElementById('customizer-popover');
+    const customizerClose = document.getElementById('customizer-close');
+
+    function applyTheme(mode, shouldAnnounce = false) {
+      const isDark = mode === 'dark';
+      htmlEl.classList.toggle('dark', isDark);
+      iconSun.classList.toggle('hidden', !isDark);
+      iconMoon.classList.toggle('hidden', isDark);
+      themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.getAttribute('data-mode') === mode;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('bg-card', active);
+        btn.classList.toggle('text-primary', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('text-secondary', !active);
+      });
+
+      try { localStorage.setItem('dathan-theme-mode', mode); } catch (e) {}
+      if (shouldAnnounce) announce(`Switched to ${isDark ? 'Dark' : 'Light'} mode.`);
+    }
+
+    function applyAccent(accent, shouldAnnounce = false) {
+      htmlEl.setAttribute('data-accent', accent);
+      document.querySelectorAll('.accent-btn').forEach(btn => {
+        const active = btn.getAttribute('data-accent-choice') === accent;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('border-accent', active);
+        btn.classList.toggle('border-2', active);
+        btn.classList.toggle('bg-subtle', active);
+      });
+      try { localStorage.setItem('dathan-theme-accent', accent); } catch (e) {}
+      if (shouldAnnounce) announce(`Accent color changed to ${accent}.`);
+    }
+
+    function closeCustomizer(restoreFocus = false) {
+      if (!customizerPopover.classList.contains('hidden')) {
+        customizerPopover.classList.add('hidden');
+        customizerBtn.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) customizerBtn.focus();
+      }
+    }
+
+    function initTheme() {
+      let savedMode = 'light';
+      let savedAccent = 'cobalt';
+      try {
+        savedMode = localStorage.getItem('dathan-theme-mode') || 'light';
+        savedAccent = localStorage.getItem('dathan-theme-accent') || 'cobalt';
+        if (!['cobalt', 'crimson', 'emerald', 'violet'].includes(savedAccent)) {
+          savedAccent = 'cobalt';
+        }
+      } catch (e) {}
+      applyTheme(savedMode, false);
+      applyAccent(savedAccent, false);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      applyTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark', true);
+    });
+
+    customizerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = customizerPopover.classList.contains('hidden');
+      customizerPopover.classList.toggle('hidden', !willOpen);
+      customizerBtn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) customizerClose.focus();
+    });
+
+    customizerClose.addEventListener('click', () => closeCustomizer(true));
+
+    document.addEventListener('click', (e) => {
+      if (!customizerPopover.contains(e.target) && !customizerBtn.contains(e.target)) {
+        closeCustomizer(false);
+      }
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-mode'), true));
+    });
+
+    document.querySelectorAll('.accent-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyAccent(btn.getAttribute('data-accent-choice'), true));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!modal.classList.contains('hidden')) {
+          closeProjectModal();
+        } else if (!customizerPopover.classList.contains('hidden')) {
+          closeCustomizer(true);
+        }
+      }
+    });
+
+    // ==================== INTERACTIVE EXTRAS ====================
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const menuOpenIcon = document.getElementById('menu-open-icon');
+    const menuCloseIcon = document.getElementById('menu-close-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!hidden));
+      menuOpenIcon.classList.toggle('hidden', !hidden);
+      menuCloseIcon.classList.toggle('hidden', hidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        menuOpenIcon.classList.remove('hidden');
+        menuCloseIcon.classList.add('hidden');
+      });
+    });
+
+    const pronounceAudio = new Audio('resources/audio/DathanPronunciation.mp3');
+    document.getElementById('pronounce-btn').addEventListener('click', () => {
+      pronounceAudio.currentTime = 0; // Restart from the beginning if clicked repeatedly
+      pronounceAudio.play().then(() => {
+        announce('Playing pronunciation for Dathan.');
+      }).catch(() => {
+        // Fallback to browser TTS if the audio file fails to load
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance('Day-thun');
+          u.rate = 0.92;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(u);
+          announce('Pronouncing Dathan as Day-thun.');
+        }
+      });
+    });
+
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const email = 'langd4@rpi.edu';
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        window.location.href = 'mailto:' + email;
+      }
+      document.body.removeChild(ta);
+
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      announce('Copied langd4@rpi.edu to clipboard.');
+      setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2500);
+    });
+
+    function initReveal() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = document.querySelectorAll('.reveal');
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(el => observer.observe(el));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      initTheme();
+      renderExperience();
+      renderProjects();
+      renderEducation();
+      renderClubsAndAwards();
+      renderSkills();
+      initReveal();
+      initHeroParallax();
+    });
+  </script>
 </body>
-
 </html>
