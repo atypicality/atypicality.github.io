@@ -400,11 +400,47 @@
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ==================== STICKY TOP NAVBAR ==================== -->
-  <header class="sticky top-0 z-40 bg-page/95 backdrop-blur-md border-b border-soft transition-colors duration-300">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <header class="sticky top-0 z-40 bg-page border-b border-soft transition-colors duration-300">    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <!-- Brand / Home Link -->
-      <a href="#hero" class="touch-target inline-flex items-center font-serif font-bold text-2xl tracking-wide text-primary hover:text-accent transition-colors">
-        <span>DATHAN</span>
+      <a
+        href="#hero"
+        title="Back to top"
+        aria-label="Dathan Lang — Back to top"
+        class="group touch-target inline-flex items-center gap-2.5 px-3 py-1.5 -ml-3 rounded-xl border border-transparent hover:border-accent hover:bg-accent-soft transition-all duration-200"
+      >
+        <!-- Custom Geometric "D" Mark (Negative-Space Page Crease + Angled Spine) -->
+        <svg
+          viewBox="0 0 36 36"
+          class="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <!-- Angled Spine (Editorial Bookmark / Prow) -->
+          <path
+            d="M4 8.5 L10.5 4 L10.5 32 L4 32 Z"
+            fill="var(--text-primary)"
+            class="transition-colors duration-200 group-hover:fill-[var(--accent)]"
+          />
+          <!-- Curved Bowl of the "D" -->
+          <path
+            d="M13 4 L18.5 4 C27.2 4 33 9.6 33 18 C33 26.4 27.2 32 18.5 32 L13 32 L13 25.5 L18.2 25.5 C23.2 25.5 26.4 22.5 26.4 18 C26.4 13.5 23.2 10.5 18.2 10.5 L13 10.5 Z"
+            fill="var(--accent)"
+          />
+        </svg>
+
+        <!-- Wordmark -->
+        <span class="font-serif font-bold text-2xl tracking-[0.08em] text-primary group-hover:text-accent transition-colors leading-none">
+          DATHAN
+        </span>
+
+        <!-- Clear Back-to-Top Hover Indicator -->
+        <span
+          aria-hidden="true"
+          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-accent text-[var(--accent-on-solid)] font-mono text-[10px] font-bold uppercase tracking-wider opacity-0 -translate-y-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200"
+        >
+          <span>↑</span>
+          <span class="hidden sm:inline">Top</span>
+        </span>
       </a>
 
       <!-- Desktop Navigation -->
