@@ -7,4 +7,4 @@ Make a new website that runs on react and typescript (not done)
 
 Add a mini game (not done)
 
-make it look less weird (made some improvements)
+make look a little more standard and have it run fast (made some improvements, shrunk to just a file)
