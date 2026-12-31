@@ -3,8 +3,8 @@ Hey and webcome to my website! It is a work in progress but it showcases some of
 my various hobbies (scrabble, jazz, etc..), and many more. 
 
 ## Updates/Things to focus on:
-Make a new website that runs on react and typescript
+Make a new website that runs on react and typescript (not done)
 
-Add a mini game
+Add a mini game (not done)
 
-make it look less weird
+make it look less weird (made some improvements)

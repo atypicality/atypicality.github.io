@@ -402,8 +402,7 @@
   <header class="sticky top-0 z-40 bg-page/95 backdrop-blur-md border-b border-soft transition-colors duration-300">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <!-- Brand / Home Link -->
-      <a href="#hero" class="touch-target inline-flex items-center gap-2.5 font-serif font-bold text-2xl tracking-wide text-primary hover:text-accent transition-colors">
-        <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block" aria-hidden="true"></span>
+      <a href="#hero" class="touch-target inline-flex items-center font-serif font-bold text-2xl tracking-wide text-primary hover:text-accent transition-colors">
         <span>DATHAN</span>
       </a>
 
@@ -533,8 +532,8 @@
     <div id="hero-bg-layer" class="hero-bg-layer absolute inset-0 z-0">
       <img
         id="hero-cover-img"
-        src="image_8512fe.webp"
-        alt="Dathan Lang standing on sunlit sand dunes"
+        src="resources/images/Dathan_Lang_Cover.jpeg"
+        alt="Dathan Lang"
         class="w-full h-full object-cover"
         style="object-position: center 22%;"
       />
@@ -616,8 +615,8 @@
       </div>
     </div>
 
-    <!-- Bottom Bar inside Hero: Scroll to Explore + Subtle Local Photo Preview Button -->
-    <div class="relative z-20 max-w-5xl w-full mx-auto px-4 sm:px-6 pb-6 flex flex-wrap items-center justify-between gap-4">
+    <!-- Bottom Bar inside Hero: Scroll to Explore -->
+    <div class="relative z-20 max-w-5xl w-full mx-auto px-4 sm:px-6 pb-6 flex items-center">
       <a
         href="#experience"
         class="hero-focus touch-target inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B0E14]/65 hover:bg-[#0B0E14]/90 border border-[#F8FAFC]/35 text-[#F8FAFC] text-xs font-semibold tracking-wide backdrop-blur-xs transition-all"
@@ -625,22 +624,6 @@
         <span>Scroll to explore</span>
         <span aria-hidden="true">↓</span>
       </a>
-
-      <div>
-        <label
-          for="hero-photo-input"
-          tabindex="0"
-          role="button"
-          id="hero-photo-label"
-          class="hero-focus touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0B0E14]/60 hover:bg-[#0B0E14]/85 border border-[#F8FAFC]/30 text-[#E2E8F0] text-xs font-semibold cursor-pointer backdrop-blur-xs transition-all"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span>Change Preview Photo</span>
-        </label>
-        <input id="hero-photo-input" type="file" accept="image/*" class="sr-only" />
-      </div>
     </div>
   </section>
 
@@ -766,7 +749,7 @@
         </button>
 
         <a
-          href="https://linkedin.com/in/dathan"
+          href="https://www.linkedin.com/in/dathanl/"
           target="_blank"
           rel="noopener noreferrer"
           class="footer-link touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-page border border-strong text-primary text-sm font-bold"
@@ -779,7 +762,7 @@
         </a>
 
         <a
-          href="https://atypicality.github.io"
+          href="https://github.com/atypicality"
           target="_blank"
           rel="noopener noreferrer"
           class="footer-link touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-page border border-strong text-primary text-sm font-bold"
@@ -1010,29 +993,23 @@
         {
           name: "Undergraduate Data Structures TA",
           role: "Rensselaer Polytechnic Institute",
-          details: "Mentoring students, holding office hours, and supporting C++ data structures coursework."
-        },
-        {
-          name: "Google Developer Groups",
-          role: "Volunteer & Mentor",
-          details: "Collaborating on workshops, developer events, and campus tech builds."
+          details: "I mentor students, hold office hours, and support C++ data structures coursework."
         },
         {
           name: "Chinese American Student Association",
           role: "Performance Coordinator",
-          details: "Help manage and direct events to spread Chinese culture. Also involved in bringing performances to the annual CASA Formal."
+          details: "I manage and direct events to spread Chinese culture and am involved in bringing performances to the annual CASA Formal."
         },
         {
           name: "Rensselaer Music Association",
-          role: "Security Coordinator & Jazz Pianist",
-          details: "Coordinating practice spaces, equipment security, and club operations. In addition I help perform in gigs for school-wide events."
+          role: "Security Coordinator & Bandleader",
+          details: "I coordinate access to the J-Building for musical practices and while also running my own Japanese Pop Band UTA on the side."
         }
       ],
 
       awards: [
-        { title: "Big Red Hacks Best Hardware Hack & Top 5 Overall", year: "2026" },
-        { title: "HenHack Best Use of Snowflake AI", year: "2026" },
-        { title: "HackRPI Best Data Science Hack", year: "2025" },
+        { title: "3× Hackathon Winner", year: "2025 – 2026" },
+        { title: "Gamma Nu Eta (ITWS Honor Society)", year: "2026" },
         { title: "Dean's Honor List", year: "2024 – Present" },
         { title: "Rensselaer Medalist", year: "2024" },
         { title: "2× U.S. Candidate at World Youth Scrabble Championship", year: "2022 – 2023" }
@@ -1282,11 +1259,9 @@
     function renderClubsAndAwards() {
       document.getElementById('clubs-list').innerHTML = PORTFOLIO_DATA.clubs.map(c => `
         <div class="pb-3.5 border-b border-soft last:border-b-0 last:pb-0">
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="font-bold text-primary text-sm sm:text-base">${c.name}</h4>
-            <span class="text-xs font-bold text-accent">${c.role}</span>
-          </div>
-          <p class="text-xs sm:text-sm text-secondary mt-1">${c.details}</p>
+          <h4 class="font-bold text-primary text-sm sm:text-base">${c.name}</h4>
+          <p class="text-xs font-bold text-accent mt-0.5">${c.role}</p>
+          <p class="text-xs sm:text-sm text-secondary mt-1.5">${c.details}</p>
         </div>
       `).join('');
 
@@ -1317,36 +1292,10 @@
       `).join('');
     }
 
-    // ==================== HERO IMAGE FALLBACK & LOCAL PREVIEW ====================
+    // ==================== HERO IMAGE FALLBACK ====================
     const heroCoverImg = document.getElementById('hero-cover-img');
-    let heroFallbackStep = 0;
     heroCoverImg.addEventListener('error', () => {
-      if (heroFallbackStep === 0) {
-        heroFallbackStep = 1;
-        heroCoverImg.src = 'Dathan_Lang_Cover.jpg';
-      } else {
-        heroCoverImg.style.display = 'none';
-      }
-    });
-
-    const heroPhotoInput = document.getElementById('hero-photo-input');
-    const heroPhotoLabel = document.getElementById('hero-photo-label');
-    heroPhotoLabel.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        heroPhotoInput.click();
-      }
-    });
-    heroPhotoInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        heroCoverImg.src = ev.target.result;
-        heroCoverImg.style.display = 'block';
-        announce('Hero background photo updated.');
-      };
-      reader.readAsDataURL(file);
+      heroCoverImg.style.display = 'none';
     });
 
     // ==================== SCROLL-DRIVEN HERO PARALLAX ====================
@@ -1553,8 +1502,13 @@
       });
     });
 
+    const pronounceAudio = new Audio('resources/audio/DathanPronunciation.mp3');
     document.getElementById('pronounce-btn').addEventListener('click', () => {
-      try {
+      pronounceAudio.currentTime = 0; // Restart from the beginning if clicked repeatedly
+      pronounceAudio.play().then(() => {
+        announce('Playing pronunciation for Dathan.');
+      }).catch(() => {
+        // Fallback to browser TTS if the audio file fails to load
         if ('speechSynthesis' in window) {
           const u = new SpeechSynthesisUtterance('Day-thun');
           u.rate = 0.92;
@@ -1562,7 +1516,7 @@
           window.speechSynthesis.speak(u);
           announce('Pronouncing Dathan as Day-thun.');
         }
-      } catch (e) {}
+      });
     });
 
     document.getElementById('copy-email-btn').addEventListener('click', () => {
