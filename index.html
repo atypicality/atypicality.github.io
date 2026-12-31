@@ -265,16 +265,14 @@
       background-color: var(--text-muted);
       transition: background-color 0.18s ease, transform 0.18s ease;
     }
-    .skill-pill:hover,
-    .skill-pill:focus-visible {
+    .skill-pill:hover {
       border-color: var(--accent);
       background-color: var(--accent-soft);
       color: var(--accent-text);
       transform: translateY(-2px);
       box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.22);
     }
-    .skill-pill:hover .skill-dot,
-    .skill-pill:focus-visible .skill-dot {
+    .skill-pill:hover .skill-dot {
       background-color: var(--accent);
       transform: scale(1.25);
     }
@@ -1369,7 +1367,7 @@
           <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-accent mb-3.5">${group.category}</h3>
           <div class="flex flex-wrap gap-2">
             ${group.items.map(item => `
-              <span tabindex="0" class="skill-pill px-3 py-1.5 rounded-xl text-xs font-semibold">
+              <span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-semibold">
                 <span class="skill-dot" aria-hidden="true"></span>
                 <span>${item}</span>
               </span>
